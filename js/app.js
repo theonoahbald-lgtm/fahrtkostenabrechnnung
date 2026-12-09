@@ -116,7 +116,7 @@ async function kmBerechnen(lauf) {
       const k = store.get(korrekturKey(state.einst.query, zielQuery(e)));
       state.km[e.key] = typeof k === "number" ? k : null;
     } else {
-      state.km[e.key] = await berechneKm(state.einst.query, e.ziel.query, deps);
+      state.km[e.key] = await berechneKm(state.einst.query, e.ziel, deps);
     }
     if (lauf !== state.lauf) return;
     aktualisiereKm(e);
@@ -128,6 +128,7 @@ function render() {
   const liste = $("liste");
   liste.replaceChildren();
   for (const e of state.eintraege) liste.append(zeile(e));
+  for (const e of state.eintraege) if (e.key in state.km) aktualisiereKm(e);
   aktualisiereSumme();
 }
 
@@ -137,16 +138,17 @@ function zeile(e) {
   cb.setAttribute("aria-label", `${e.datum} ${e.titel}`);
   cb.addEventListener("change", () => {
     if (cb.checked) state.haken.add(e.key); else state.haken.delete(e.key);
-    store.set(`haken:${ym()}`, [...state.haken]);
+    speichereHaken();
     li.classList.toggle("an", cb.checked);
     aktualisiereSumme();
   });
 
   const [, m, t] = e.datum.split("-");
-  const zusatz = e.status === "verlegt" ? " – verlegt" : e.status === "abgesagt" ? " – abgesagt" : "";
-  const text = el("div", { class: e.quelle },
-    el("div", { class: "datum" }, `${wochentag(e.datum)} ${t}.${m}.${e.uhrzeit ? ` · ${e.uhrzeit}` : ""}`),
-    el("div", { class: "titel" }, e.titel + zusatz),
+  const badge = el("span", { class: `badge ${e.grund === "Spiel" ? "spiel" : "training"}` }, e.grund);
+  const text = el("div", { class: "text" },
+    el("div", { class: "datum" }, badge, `${wochentag(e.datum)} ${t}.${m}.${e.uhrzeit ? ` · ${e.uhrzeit} Uhr` : ""}`),
+    el("div", { class: "titel" }, e.titel),
+    e.zusatz ? el("div", { class: "zusatz" }, e.zusatz) : null,
     el("div", { class: "ziel" }, e.ziel ? e.ziel.ort : e.abgesagt ? "" : "Spielort unbekannt – km bitte eintragen"),
   );
   if (e.quelle === "manuell") {
@@ -173,6 +175,11 @@ function zeile(e) {
   const km = el("label", { class: "km" }, input, "km");
 
   const li = el("li", { class: `eintrag${an ? " an" : ""}${e.abgesagt ? " abgesagt" : ""}` }, cb, text, km);
+  // Ganze Kachel antippen = an-/abwählen (außer km-Feld und Knöpfe)
+  li.addEventListener("click", (ev) => {
+    if (e.abgesagt || ev.target === cb || ev.target.closest(".km, button")) return;
+    cb.click();
+  });
   return li;
 }
 
@@ -185,6 +192,24 @@ function aktualisiereKm(e) {
   input.placeholder = v === undefined ? "…" : "?";
 }
 
+function speichereHaken() {
+  store.set(`haken:${ym()}`, [...state.haken]);
+}
+
+function waehlbare() {
+  return state.eintraege.filter((e) => !e.abgesagt);
+}
+
+function alleUmschalten() {
+  const w = waehlbare();
+  const alleAn = w.length > 0 && w.every((e) => state.haken.has(e.key));
+  for (const e of w) {
+    if (alleAn) state.haken.delete(e.key); else state.haken.add(e.key);
+  }
+  speichereHaken();
+  render();
+}
+
 function gewaehlte() {
   return state.eintraege.filter((e) => state.haken.has(e.key) && !e.abgesagt);
 }
@@ -194,6 +219,9 @@ function aktualisiereSumme() {
   const summe = g.reduce((s, e) => s + (typeof state.km[e.key] === "number" ? state.km[e.key] : 0), 0);
   $("summe").textContent = String(summe);
   $("anzahl").textContent = `(${g.length} ${g.length === 1 ? "Fahrt" : "Fahrten"})`;
+  const w = waehlbare();
+  $("alle").textContent = w.length && w.every((e) => state.haken.has(e.key)) ? "Alle abwählen" : "Alle markieren";
+  $("alle").disabled = !w.length;
 }
 
 // ---------- Manuelle Fahrten ----------
@@ -220,7 +248,7 @@ function speichereManuell(ev) {
   liste.push({ id, datum, ziel, grund: f.grund.value });
   store.set(`manuell:${ym()}`, liste);
   state.haken.add(`manuell:${id}`);
-  store.set(`haken:${ym()}`, [...state.haken]);
+  speichereHaken();
   zeigeMonat();
 }
 
@@ -228,7 +256,7 @@ function entferneManuell(e) {
   const id = e.key.slice("manuell:".length);
   store.set(`manuell:${ym()}`, (store.get(`manuell:${ym()}`) || []).filter((m) => m.id !== id));
   state.haken.delete(e.key);
-  store.set(`haken:${ym()}`, [...state.haken]);
+  speichereHaken();
   zeigeMonat();
 }
 
@@ -300,6 +328,7 @@ async function start() {
   $("zurueck").addEventListener("click", () => wechsleMonat(-1));
   $("vor").addEventListener("click", () => wechsleMonat(1));
   $("hinzufuegen").addEventListener("click", oeffneDialog);
+  $("alle").addEventListener("click", alleUmschalten);
   $("dialog-abbrechen").addEventListener("click", () => $("dialog").close());
   $("dialog-form").addEventListener("submit", speichereManuell);
   $("export").addEventListener("click", exportieren);

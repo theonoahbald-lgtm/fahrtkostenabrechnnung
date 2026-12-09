@@ -4,11 +4,11 @@ import { monatsEintraege, exportBereit, ladeSpiele } from "../../js/eintraege.js
 
 const config = {
   trainingstage: [2, 4],
-  heim_sportplatz: { name: "Sportplatz Gommersheim", adresse: "Gartenstr., 67377 Gommersheim", ort: "Gommersheim" },
+  heim_sportplatz: { name: "Sportplatz Gommersheim", adresse: "Gartenstr., 67377 Gommersheim", ort: "Gommersheim", lat: 49.29, lon: 8.268 },
 };
 const spiele = [
   { id: "A1", datum: "2026-08-02", uhrzeit: "17:00", wettbewerb: "B-Klasse", heim: false, gegner: "SV Schöntal",
-    spielstaette: { name: "Stadion", adresse: "Sauterstraße, 67433 Neustadt an der Weinstraße", ort: "Neustadt an der Weinstraße" }, status: "ok" },
+    spielstaette: { name: "Stadion", adresse: "Sauterstraße, 67433 Neustadt an der Weinstraße", ort: "Neustadt an der Weinstraße", lat: 49.35, lon: 8.14 }, status: "ok" },
   { id: "H1", datum: "2026-08-09", uhrzeit: "15:00", wettbewerb: "B-Klasse", heim: true, gegner: "1. FC 08 Hassloch II",
     spielstaette: null, status: "ok" },
   { id: "X1", datum: "2026-08-16", uhrzeit: "15:30", wettbewerb: "B-Klasse", heim: false, gegner: "SG Esthal",
@@ -29,10 +29,10 @@ test("Spiele + Trainings des Monats, sortiert", () => {
 test("Ziele: Heim/Training → Heim-Sportplatz, Auswärts → Spielstätte", () => {
   const e = eintraege();
   const heim = e.find((x) => x.key === "spiel:H1:2026-08-09");
-  assert.deepEqual(heim.ziel, { ort: "Gommersheim", query: "Gartenstr., 67377 Gommersheim" });
+  assert.deepEqual(heim.ziel, { ort: "Gommersheim", query: "Gartenstr., 67377 Gommersheim", lat: 49.29, lon: 8.268 });
   assert.equal(e.find((x) => x.key === "training:2026-08-04").ziel.ort, "Gommersheim");
   const ausw = e.find((x) => x.key === "spiel:A1:2026-08-02");
-  assert.deepEqual(ausw.ziel, { ort: "Neustadt an der Weinstraße", query: "Sauterstraße, 67433 Neustadt an der Weinstraße" });
+  assert.deepEqual(ausw.ziel, { ort: "Neustadt an der Weinstraße", query: "Sauterstraße, 67433 Neustadt an der Weinstraße", lat: 49.35, lon: 8.14 });
   assert.equal(ausw.grund, "Spiel");
   assert.match(ausw.titel, /SV Schöntal/);
 });
@@ -112,4 +112,11 @@ test("exportBereit: km noch nicht berechnet → laedt statt fehlt", () => {
   const r = exportBereit(e, new Set(["spiel:A1:2026-08-02", "training:2026-08-04"]), { "training:2026-08-04": 1 });
   assert.equal(r.ok, false);
   assert.equal(r.laedt, true);
+});
+
+
+test("verlegtes Spiel zeigt neuen Termin im Titel", () => {
+  const s = [{ ...spiele[0], id: "V2", status: "verlegt", hinweis: "06.12.2026 14:00" }];
+  const e = monatsEintraege({ jahr: 2026, monat: 8, spiele: s, config, manuell: [] }).find((x) => x.quelle === "spiel");
+  assert.equal(e.zusatz, "verlegt auf 06.12.2026 14:00");
 });

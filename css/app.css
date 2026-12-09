@@ -1,78 +1,114 @@
 :root {
-  --farbe: #c8102e;
-  --farbe-dunkel: #9e0b23;
-  --farbe-hell: #fdecef;
+  --farbe: #d40000;
+  --farbe-dunkel: #a30000;
+  --farbe-hell: #fdeaea;
   --fehler: #b45309;
   --fehler-hell: #fff4d6;
   --text: #1b1b1b;
-  --grau: #666;
-  --linie: #ddd;
-  --bg: #ffffff;
+  --grau: #6b6b6b;
+  --linie: #e3e3e3;
+  --bg: #f7f7f7;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color: var(--text);
   background: var(--bg);
+  -webkit-tap-highlight-color: transparent;
 }
 * { box-sizing: border-box; }
-body { margin: 0; padding-bottom: 150px; }
+body { margin: 0; padding-bottom: 170px; }
+
+/* Kopf: weiß mit Logo, roter Streifen */
 .kopf {
-  border-bottom: 4px solid #fff; box-shadow: 0 2px 0 var(--farbe);
-  display: flex; justify-content: space-between; align-items: center;
-  background: var(--farbe); color: #fff; padding: 14px 16px calc(14px) 16px;
-  padding-top: max(14px, env(safe-area-inset-top));
+  display: flex; align-items: center; gap: 12px;
+  background: #fff; padding: 10px 16px;
+  padding-top: max(10px, env(safe-area-inset-top));
+  border-bottom: 4px solid var(--farbe);
+  position: sticky; top: 0; z-index: 5;
 }
-.kopf h1 { margin: 0; font-size: 1.25rem; }
-.kopf .klein { color: #ffe3e8; margin: 2px 0 0; }
+.logo { height: 53px; width: auto; display: block; }
+.kopf-text { flex: 1; min-width: 0; }
+.kopf h1 { margin: 0; font-size: 1.3rem; color: var(--farbe); letter-spacing: .2px; }
+.kopf .klein { margin: 2px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
 main { max-width: 640px; margin: 0 auto; padding: 12px; }
-h2 { font-size: 1.1rem; margin: 8px 0; }
+h2 { font-size: 1.15rem; margin: 8px 0; }
 .klein { font-size: .85rem; color: var(--grau); }
 .hinweis { font-size: .8rem; color: var(--grau); margin: 4px 0 8px; }
 label { display: block; margin: 10px 0; font-weight: 600; font-size: .95rem; }
 input, select {
-  display: block; width: 100%; margin-top: 4px; padding: 10px; font-size: 1rem;
-  border: 1px solid #bbb; border-radius: 8px; background: #fff; font-weight: 400;
+  display: block; width: 100%; margin-top: 4px; padding: 11px; font-size: 1rem;
+  border: 1px solid #c9c9c9; border-radius: 10px; background: #fff; font-weight: 400;
 }
+input:focus, select:focus { outline: 2px solid var(--farbe); outline-offset: 1px; }
 button {
-  font-size: 1rem; padding: 12px 16px; border-radius: 10px; border: 0;
-  background: var(--farbe); color: #fff; font-weight: 600; cursor: pointer;
+  font-size: 1rem; padding: 12px 16px; border-radius: 12px; border: 0;
+  background: var(--farbe); color: #fff; font-weight: 700; cursor: pointer;
 }
-button.zweit { background: #fff; color: var(--farbe); border: 1px solid var(--farbe); }
 button:active { background: var(--farbe-dunkel); }
+button.zweit { background: #fff; color: var(--farbe); border: 1.5px solid var(--farbe); }
 button.zweit:active { background: var(--farbe-hell); }
 button:disabled { opacity: .5; }
+.klein-btn { padding: 7px 12px; font-size: .9rem; border-radius: 999px; }
 .breit { width: 100%; }
-.icon-btn { background: transparent; color: inherit; font-size: 1.3rem; padding: 6px 12px; }
-.monatsnav .icon-btn { color: var(--farbe); }
+.icon-btn { background: transparent; color: var(--farbe); font-size: 1.3rem; padding: 8px 12px; }
+.icon-btn:active { background: var(--farbe-hell); }
 .knoepfe { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
 .status { min-height: 1.2em; font-size: .9rem; margin: 6px 0; }
 .status.fehler { color: var(--fehler); font-weight: 600; }
 .status.ok { color: #2e7d32; }
 
+/* Monat */
 .monatsnav { display: flex; align-items: center; justify-content: space-between; }
+.monatsnav h2 { margin: 0; }
+.werkzeug { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 0 4px; }
 .liste { list-style: none; padding: 0; margin: 8px 0 12px; }
-.eintrag {
-  display: grid; grid-template-columns: 32px 1fr 76px; align-items: center; gap: 8px;
-  background: #fff; border: 1px solid var(--linie); border-radius: 10px;
-  padding: 10px; margin-bottom: 6px;
-}
-.eintrag.an { border-color: var(--farbe); background: var(--farbe-hell); }
-.eintrag.abgesagt { opacity: .55; }
-.eintrag.abgesagt .titel { text-decoration: line-through; }
-.eintrag input[type=checkbox] { width: 24px; height: 24px; margin: 0; accent-color: var(--farbe); }
-.eintrag .datum { font-weight: 700; font-size: .9rem; }
-.eintrag .titel { font-size: .95rem; }
-.eintrag .ziel { font-size: .8rem; color: var(--grau); }
-.eintrag .spiel .datum::after { content: " ⚽"; }
-.km { display: flex; align-items: center; gap: 4px; }
-.km input { width: 56px; padding: 6px; text-align: right; margin: 0; }
-.km input.fehlt { border: 2px solid var(--fehler); background: var(--fehler-hell); }
-.loeschen { background: none; color: var(--farbe-dunkel); padding: 2px 4px; font-size: .8rem; }
 
+/* Kachel: ganze Fläche antippbar */
+.eintrag {
+  display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 12px;
+  background: #fff; border: 2px solid var(--linie); border-radius: 14px;
+  padding: 12px; margin-bottom: 8px; cursor: pointer; user-select: none;
+  transition: border-color .12s, background-color .12s;
+}
+.eintrag:active { transform: scale(.99); }
+.eintrag.an { border-color: var(--farbe); background: var(--farbe-hell); }
+.eintrag.abgesagt { opacity: .5; cursor: default; }
+.eintrag.abgesagt .titel { text-decoration: line-through; }
+.eintrag input[type=checkbox] {
+  appearance: none; -webkit-appearance: none; width: 28px; height: 28px; margin: 0;
+  border: 2px solid #b9b9b9; border-radius: 50%; background: #fff; display: grid; place-content: center;
+  padding: 0;
+}
+.eintrag input[type=checkbox]:checked { background: var(--farbe); border-color: var(--farbe); }
+.eintrag input[type=checkbox]:checked::after {
+  content: ""; width: 7px; height: 13px; border: solid #fff; border-width: 0 3px 3px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.text { min-width: 0; }
+.datum { font-weight: 700; font-size: .9rem; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.badge {
+  font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .4px;
+  padding: 2px 7px; border-radius: 999px;
+}
+.badge.spiel { background: var(--farbe); color: #fff; }
+.badge.training { background: #ececec; color: #444; }
+.titel { font-size: .95rem; margin-top: 2px; }
+.ziel { font-size: .8rem; color: var(--grau); margin-top: 1px; }
+.km { display: flex; align-items: center; gap: 4px; margin: 0; font-weight: 600; cursor: text; }
+.km input { width: 58px; padding: 8px 6px; text-align: right; margin: 0; border-radius: 8px; }
+.km input.fehlt { border: 2px solid var(--fehler); background: var(--fehler-hell); }
+.loeschen { background: none; color: var(--farbe-dunkel); padding: 4px 0; font-size: .8rem; margin-top: 2px; }
+.loeschen:active { background: none; text-decoration: underline; }
+
+/* Fuß */
 .fuss {
   position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
   border-top: 1px solid var(--linie); padding: 10px 16px;
   padding-bottom: max(10px, env(safe-area-inset-bottom));
+  box-shadow: 0 -4px 12px rgba(0,0,0,.05);
 }
 .fuss > * { max-width: 640px; margin-left: auto; margin-right: auto; }
 .summe { font-size: 1.05rem; }
-dialog { border: 0; border-radius: 14px; width: min(92vw, 420px); padding: 16px; }
+.summe strong { color: var(--farbe); font-size: 1.3rem; }
+dialog { border: 0; border-radius: 16px; width: min(92vw, 420px); padding: 16px; }
 dialog::backdrop { background: rgba(0,0,0,.4); }
+.zusatz { font-size: .8rem; font-weight: 700; color: var(--farbe-dunkel); margin-top: 2px; }

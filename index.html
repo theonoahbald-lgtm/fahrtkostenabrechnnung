@@ -4,15 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Fahrtkosten SV Gommersheim</title>
-  <meta name="theme-color" content="#c8102e">
+  <meta name="theme-color" content="#d40000">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="icon" href="img/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
   <header class="kopf">
-    <div>
+    <img src="img/logo.png" alt="SV Gommersheim 1945" class="logo" width="44" height="53">
+    <div class="kopf-text">
       <h1>Fahrtkosten</h1>
       <p id="wer" class="klein"></p>
     </div>
@@ -46,6 +47,10 @@
         <button id="vor" class="icon-btn" aria-label="Nächster Monat">▶</button>
       </nav>
       <p id="spielplan-info" class="klein"></p>
+      <div class="werkzeug">
+        <span class="klein">Antippen, wo du dabei warst:</span>
+        <button id="alle" type="button" class="zweit klein-btn">Alle markieren</button>
+      </div>
       <ul id="liste" class="liste"></ul>
       <button id="hinzufuegen" class="zweit breit">+ Fahrt hinzufügen</button>
     </section>

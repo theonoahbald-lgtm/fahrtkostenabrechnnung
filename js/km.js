@@ -14,11 +14,15 @@ export async function geocode(query, { fetchFn = fetch, cache, wait = sleep }) {
   const key = `geo:${query}`;
   const hit = cache.get(key);
   if (hit) return hit;
-  if (letzteNominatim) await wait(Math.max(0, letzteNominatim + ABSTAND_MS - Date.now()));
-  letzteNominatim = Date.now();
+  let res = null;
+  for (let versuch = 0; versuch < 2 && !res?.ok; versuch++) {
+    if (versuch) await wait(2000);
+    if (letzteNominatim) await wait(Math.max(0, letzteNominatim + ABSTAND_MS - Date.now()));
+    letzteNominatim = Date.now();
+    try { res = await fetchFn(NOMINATIM + encodeURIComponent(query)); } catch { res = null; }
+  }
+  if (!res?.ok) return null;
   try {
-    const res = await fetchFn(NOMINATIM + encodeURIComponent(query));
-    if (!res.ok) return null;
     const list = await res.json();
     if (!Array.isArray(list) || !list.length) return null;
     const pos = { lat: Number(list[0].lat), lon: Number(list[0].lon), name: list[0].display_name || "" };
@@ -29,10 +33,14 @@ export async function geocode(query, { fetchFn = fetch, cache, wait = sleep }) {
   }
 }
 
-export async function routeMeter(von, nach, { fetchFn = fetch }) {
+export async function routeMeter(von, nach, { fetchFn = fetch, wait = sleep }) {
+  let res = null;
+  for (let versuch = 0; versuch < 2 && !res?.ok; versuch++) {
+    if (versuch) await wait(2000);
+    try { res = await fetchFn(`${OSRM}${von.lon},${von.lat};${nach.lon},${nach.lat}?overview=false`); } catch { res = null; }
+  }
+  if (!res?.ok) return null;
   try {
-    const res = await fetchFn(`${OSRM}${von.lon},${von.lat};${nach.lon},${nach.lat}?overview=false`);
-    if (!res.ok) return null;
     const data = await res.json();
     const d = data?.routes?.[0]?.distance;
     return typeof d === "number" ? d : null;
@@ -47,8 +55,17 @@ export function setzeKorrektur(vonQuery, nachQuery, km, cache) {
   cache.set(korrekturKey(vonQuery, nachQuery), km);
 }
 
-export async function berechneKm(vonQuery, nachQuery, deps) {
+async function zielPosition(nach, nachQuery, deps) {
+  if (typeof nach === "object" && Number.isFinite(nach.lat) && Number.isFinite(nach.lon)) return nach;
+  const pos = await geocode(nachQuery, deps);
+  if (pos || !nachQuery.includes(",")) return pos;
+  return geocode(nachQuery.slice(nachQuery.lastIndexOf(",") + 1).trim(), deps); // Rückfall: "PLZ Ort"
+}
+
+// nach: Adresse als Text oder {query, lat?, lon?} (Koordinaten kommen aus dem Spielplan)
+export async function berechneKm(vonQuery, nach, deps) {
   const { cache } = deps;
+  const nachQuery = typeof nach === "string" ? nach : nach.query;
   const korrektur = cache.get(korrekturKey(vonQuery, nachQuery));
   if (typeof korrektur === "number") return korrektur;
   const key = `km:${vonQuery}|${nachQuery}`;
@@ -57,9 +74,9 @@ export async function berechneKm(vonQuery, nachQuery, deps) {
   try {
     const von = await geocode(vonQuery, deps);
     if (!von) return null;
-    const nach = await geocode(nachQuery, deps);
-    if (!nach) return null;
-    const meter = await routeMeter(von, nach, deps);
+    const ziel = await zielPosition(nach, nachQuery, deps);
+    if (!ziel) return null;
+    const meter = await routeMeter(von, ziel, deps);
     if (meter == null) return null;
     const km = rundeKm(meter);
     cache.set(key, km);

@@ -3,9 +3,17 @@ import { trainingsTage, saisonsFuerMonat } from "./dates.js";
 
 const prefix = (jahr, monat) => `${jahr}-${String(monat).padStart(2, "0")}-`;
 
+function mitKoordinaten(ziel, quelle) {
+  if (Number.isFinite(quelle.lat) && Number.isFinite(quelle.lon)) {
+    ziel.lat = quelle.lat;
+    ziel.lon = quelle.lon;
+  }
+  return ziel;
+}
+
 function heimZiel(config) {
   const h = config.heim_sportplatz;
-  return { ort: h.ort, query: h.adresse || h.ort };
+  return mitKoordinaten({ ort: h.ort, query: h.adresse || h.ort }, h);
 }
 
 export function monatsEintraege({ jahr, monat, spiele, config, manuell }) {
@@ -15,7 +23,9 @@ export function monatsEintraege({ jahr, monat, spiele, config, manuell }) {
     if (!s.datum.startsWith(p)) continue;
     let ziel;
     if (s.heim) ziel = heimZiel(config);
-    else if (s.spielstaette) ziel = { ort: s.spielstaette.ort, query: s.spielstaette.adresse || s.spielstaette.ort };
+    else if (s.spielstaette) {
+      ziel = mitKoordinaten({ ort: s.spielstaette.ort, query: s.spielstaette.adresse || s.spielstaette.ort }, s.spielstaette);
+    }
     else ziel = null;
     out.push({
       key: `spiel:${s.id}:${s.datum}`,
@@ -26,6 +36,8 @@ export function monatsEintraege({ jahr, monat, spiele, config, manuell }) {
       nach: ziel ? ziel.ort : s.gegner,
       ziel,
       abgesagt: s.status !== "ok",
+      zusatz: s.status === "verlegt" ? (s.hinweis ? `verlegt auf ${s.hinweis}` : "verlegt")
+        : s.status === "abgesagt" ? "abgesagt" : "",
       status: s.status,
       quelle: "spiel",
     });

@@ -69,3 +69,41 @@ test("Korrektur gilt nur für den Wohnort, bei dem sie gesetzt wurde", async () 
   assert.equal(await berechneKm("Speyer", "Gartenstr., 67377 Gommersheim", d), 12);
   assert.equal(await berechneKm("Gommersheim", "Gartenstr., 67377 Gommersheim", d), 1);
 });
+
+test("Ziel mit Koordinaten: kein Geocoding fürs Ziel", async () => {
+  const f = fakeFetch({ meter: 14681 });
+  const d = deps(f);
+  const km = await berechneKm("Gommersheim", { query: "Zeiskamer Str., 76756 Bellheim", lat: 49.19, lon: 8.27 }, d);
+  assert.equal(km, 15);
+  assert.equal(f.calls.filter((u) => u.includes("nominatim")).length, 1);
+  assert.ok(f.calls.some((u) => u.includes("8.27,49.19")));
+});
+
+test("Ziel-Adresse nicht gefunden → Rückfall auf PLZ Ort", async () => {
+  const calls = [];
+  const fetchFn = async (url) => {
+    calls.push(decodeURIComponent(url));
+    if (url.includes("nominatim")) {
+      const q = decodeURIComponent(url.split("q=")[1]);
+      const hit = q === "Gommersheim" || q === "67454 Haßloch";
+      return { ok: true, json: async () => (hit ? [{ lat: "49.3", lon: "8.2" }] : []) };
+    }
+    return { ok: true, json: async () => ({ routes: [{ distance: 9000 }] }) };
+  };
+  const km = await berechneKm("Gommersheim", "Rasenplatz 1, Adam-Stegerwald-Str. 1, 67454 Haßloch", deps(fetchFn));
+  assert.equal(km, 9);
+  assert.ok(calls.some((u) => u.endsWith("q=67454 Haßloch")));
+});
+
+test("Dienst antwortet kurz mit Fehler (429) → zweiter Versuch klappt", async () => {
+  let n = 0;
+  const fetchFn = async (url) => {
+    if (url.includes("nominatim")) {
+      n++;
+      if (n === 1) return { ok: false, status: 429, json: async () => ({}) };
+      return { ok: true, json: async () => [{ lat: "49.3", lon: "8.2" }] };
+    }
+    return { ok: true, json: async () => ({ routes: [{ distance: 5000 }] }) };
+  };
+  assert.equal(await berechneKm("Gommersheim", { query: "x", lat: 1, lon: 2 }, deps(fetchFn)), 5);
+});

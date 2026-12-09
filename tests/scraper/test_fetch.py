@@ -21,6 +21,7 @@ class Resp:
 
 def run(tmp_path, responder, today=date(2026, 12, 9)):
     with mock.patch.object(fetch.requests, "get", side_effect=responder), \
+         mock.patch.object(fetch, "geocode_venues", side_effect=lambda spiele, known, **k: None), \
          mock.patch.object(fetch.time, "sleep"):
         return fetch.main(data_dir=tmp_path, today=today)
 
@@ -65,3 +66,16 @@ def test_no_rewrite_if_unchanged(tmp_path):
     first = (tmp_path / "spiele-2627.json").read_text(encoding="utf-8")
     assert run(tmp_path, lambda *a, **k: Resp(HTML), today=date(2026, 12, 10)) == 0
     assert (tmp_path / "spiele-2627.json").read_text(encoding="utf-8") == first
+
+
+def test_coords_from_previous_file_are_reused(tmp_path):
+    seen = {}
+    def fake_geo(spiele, known, **k):
+        seen.update(known)
+    prev = {"saison": "2627", "spiele": [{"spielstaette": {"adresse": "X 1, 11111 Y", "ort": "Y", "lat": 1.0, "lon": 2.0}}]}
+    (tmp_path / "spiele-2627.json").write_text(json.dumps(prev), encoding="utf-8")
+    with mock.patch.object(fetch.requests, "get", side_effect=lambda *a, **k: Resp(HTML)), \
+         mock.patch.object(fetch, "geocode_venues", side_effect=fake_geo), \
+         mock.patch.object(fetch.time, "sleep"):
+        assert fetch.main(data_dir=tmp_path, today=date(2026, 12, 9)) == 0
+    assert seen == {"X 1, 11111 Y": [1.0, 2.0]}

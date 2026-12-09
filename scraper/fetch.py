@@ -10,6 +10,7 @@ from pathlib import Path
 
 import requests
 
+from scraper.geo import geocode_venues
 from scraper.parse import parse_matchplan
 from scraper.season import season_range, seasons_to_fetch
 
@@ -33,6 +34,21 @@ def fetch_season(season: str, team_id: str) -> list[dict]:
     return sorted(spiele, key=lambda s: (s["datum"], s["uhrzeit"]))
 
 
+def _known_coords(data_dir: Path) -> dict:
+    """Koordinaten aus allen vorhandenen Saison-Dateien, damit nichts doppelt abgefragt wird."""
+    known = {}
+    for f in sorted(data_dir.glob("spiele-*.json")):
+        try:
+            spiele = json.loads(f.read_text(encoding="utf-8")).get("spiele", [])
+        except ValueError:
+            continue
+        for s in spiele:
+            st = s.get("spielstaette") or {}
+            if st.get("adresse") and "lat" in st and "lon" in st:
+                known[st["adresse"]] = [st["lat"], st["lon"]]
+    return known
+
+
 def main(data_dir: Path = ROOT / "data", today: date | None = None,
          config_path: Path = ROOT / "config.json") -> int:
     today = today or date.today()
@@ -51,6 +67,8 @@ def main(data_dir: Path = ROOT / "data", today: date | None = None,
             ok = False
             continue
         path = data_dir / f"spiele-{season}.json"
+        known = _known_coords(data_dir)
+        geocode_venues(spiele, known)
         if path.exists():
             try:
                 if json.loads(path.read_text(encoding="utf-8")).get("spiele") == spiele:

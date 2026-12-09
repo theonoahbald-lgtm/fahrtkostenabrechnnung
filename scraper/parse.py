@@ -89,6 +89,7 @@ def parse_matchplan(html: str) -> list[dict]:
                 "gegner": names[1] if heim else names[0],
                 "spielstaette": None,
                 "status": _status(_clean(info.get_text()) if info else None),
+                "hinweis": _clean(info.get_text()) if info else "",
                 "spiel_url": url,
                 "_open": True,
             })

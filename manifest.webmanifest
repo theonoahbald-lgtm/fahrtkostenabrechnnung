@@ -1,10 +1,13 @@
 {
   "name": "Fahrtkosten SV Gommersheim",
-  "short_name": "Fahrtkosten",
+  "short_name": "SVG Fahrtkosten",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#c8102e",
+  "theme_color": "#d40000",
   "lang": "de",
-  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
 }

@@ -38,6 +38,7 @@ def test_auswaertsspiel_schoental_complete():
             "ort": "Neustadt an der Weinstraße",
         },
         "status": "ok",
+        "hinweis": "",
         "spiel_url": s["spiel_url"],
     }
     assert s["spiel_url"].startswith("https://www.fussball.de/spiel/")
@@ -61,6 +62,7 @@ def test_abgesetzt():
 def test_verlegt_alt_und_neu():
     (alt,) = by_date("2026-08-16")
     assert alt["status"] == "verlegt"
+    assert alt["hinweis"] == "15.08.2026 14:30"
     (neu,) = by_date("2026-08-15")
     assert neu["status"] == "ok"
     assert neu["gegner"] == "SG Esthal/Weidenthal/Frankenstein"

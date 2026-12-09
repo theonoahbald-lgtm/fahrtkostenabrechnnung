@@ -1,6 +1,6 @@
 {
   "saison": "2627",
-  "stand": "2026-12-09T14:53:45Z",
+  "stand": "2026-12-09T15:17:01Z",
   "team_id": "011MIBO2CG000000VTVG0001VTR8C1K7",
   "spiele": [
     {
@@ -13,9 +13,12 @@
       "spielstaette": {
         "name": "Bellheim Kunstrasenplatz",
         "adresse": "Zeiskamer Str., 76756 Bellheim",
-        "ort": "Bellheim"
+        "ort": "Bellheim",
+        "lat": 49.1940901,
+        "lon": 8.279426
       },
       "status": "ok",
+      "hinweis": "",
       "spiel_url": "https://www.fussball.de/spiel/fc-phoenix-bellheim-ii-sv-gommersheim/-/spiel/0316O5HJBG000000VS5489BTVU7GTVLE"
     },
     {
@@ -28,9 +31,12 @@
       "spielstaette": {
         "name": "Gommersheim Rasen 2",
         "adresse": "Gartenstr., 67377 Gommersheim",
-        "ort": "Gommersheim"
+        "ort": "Gommersheim",
+        "lat": 49.2899325,
+        "lon": 8.2679974
       },
       "status": "ok",
+      "hinweis": "",
       "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-tsv-venningen-fischlingen/-/spiel/0316AJHM1S000000VS5489BTVU7GTVLE"
     },
     {
@@ -42,6 +48,7 @@
       "gegner": "SV Schauernheim",
       "spielstaette": null,
       "status": "abgesagt",
+      "hinweis": "Absetzung",
       "spiel_url": "https://www.fussball.de/spiel/sv-schauernheim-sv-gommersheim/-/spiel/0317NA3LKK000000VS5489BTVU7GTVLE"
     },
     {
@@ -54,9 +61,12 @@
       "spielstaette": {
         "name": "Essingen Rasenplatz",
         "adresse": "Schulstraße 19, 76879 Essingen",
-        "ort": "Essingen"
+        "ort": "Essingen",
+        "lat": 49.2327732,
+        "lon": 8.1715136
       },
       "status": "ok",
+      "hinweis": "",
       "spiel_url": "https://www.fussball.de/spiel/vfl-essingen-sv-gommersheim/-/spiel/0317CJFGHK000000VS5489BTVU7GTVLE"
     },
     {
@@ -68,6 +78,7 @@
       "gegner": "ASV Schwegenheim",
       "spielstaette": null,
       "status": "abgesagt",
+      "hinweis": "Absetzung",
       "spiel_url": "https://www.fussball.de/spiel/asv-schwegenheim-sv-gommersheim/-/spiel/0316LVSE5O000000VS5489BUVSBBVPEU"
     },
     {
@@ -80,9 +91,12 @@
       "spielstaette": {
         "name": "Neustadt Stadion Kunstrasen",
         "adresse": "Sauterstraße, 67433 Neustadt an der Weinstraße",
-        "ort": "Neustadt an der Weinstraße"
+        "ort": "Neustadt an der Weinstraße",
+        "lat": 49.3543864,
+        "lon": 8.1303051
       },
       "status": "ok",
+      "hinweis": "",
       "spiel_url": "https://www.fussball.de/spiel/sv-schoental-sv-gommersheim/-/spiel/0319RIK1H8000000VS5489BUVV628VP4"
     },
     {
@@ -95,9 +109,12 @@
       "spielstaette": {
         "name": "Gommersheim Rasen 1",
         "adresse": "Gartenstr., 67377 Gommersheim",
-        "ort": "Gommersheim"
+        "ort": "Gommersheim",
+        "lat": 49.2899325,
+        "lon": 8.2679974
       },
       "status": "ok",
+      "hinweis": "",
       "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-1-fc-08-hassloch-ii/-/spiel/0319RIK1FG000000VS5489BUVV628VP4"
     },
     {
@@ -110,9 +127,12 @@
       "spielstaette": {
         "name": "Esthal Rasenplatz",
         "adresse": "Hauptstr. 1, 67472 Esthal",
-        "ort": "Esthal"
+        "ort": "Esthal",
+        "lat": 49.3842625,
+        "lon": 7.9896488
       },
       "status": "ok",
+      "hinweis": "",
       "spiel_url": "https://www.fussball.de/spiel/sg-esthal-weidenthal-frankenstein-sv-gommersheim/-/spiel/0319RIK0V8000000VS5489BUVV628VP4"
     },
     {
@@ -124,6 +144,7 @@
       "gegner": "SG Esthal/Weidenthal/Frankenstein",
       "spielstaette": null,
       "status": "verlegt",
+      "hinweis": "15.08.2026 14:30",
       "spiel_url": "https://www.fussball.de/spiel/sg-esthal-weidenthal-frankenstein-sv-gommersheim/-/spiel/0319RIK0V8000000VS5489BUVV628VP4"
     },
     {
@@ -135,6 +156,7 @@
       "gegner": "TV 1894 Ruppertsberg",
       "spielstaette": null,
       "status": "verlegt",
+      "hinweis": "23.08.2026 14:00",
       "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-tv-1894-ruppertsberg/-/spiel/0319RIK0LK000000VS5489BUVV628VP4"
     },
     {
@@ -147,9 +169,12 @@
       "spielstaette": {
         "name": "Gommersheim Rasen 1",
         "adresse": "Gartenstr., 67377 Gommersheim",
-        "ort": "Gommersheim"
+        "ort": "Gommersheim",
+        "lat": 49.2899325,
+        "lon": 8.2679974
       },
       "status": "ok",
+      "hinweis": "",
       "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-tv-1894-ruppertsberg/-/spiel/0319RIK0LK000000VS5489BUVV628VP4"
     },
     {
@@ -162,9 +187,12 @@
       "spielstaette": {
         "name": "Gommersheim Rasen 1",
         "adresse": "Gartenstr., 67377 Gommersheim",
-        "ort": "Gommersheim"
+        "ort": "Gommersheim",
+        "lat": 49.2899325,
+        "lon": 8.2679974
       },
       "status": "ok",
+      "hinweis": "",
       "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-sv-weingarten/-/spiel/031OMMU8L4000000VS5489BUVT2M8LCU"
     },
     {
@@ -177,9 +205,12 @@
       "spielstaette": {
         "name": "Deidesheim Kunstrasenplatz",
         "adresse": "Bürgermeister-Oberhettinger-Straße 27, 67146 Deidesheim",
-        "ort": "Deidesheim"
+        "ort": "Deidesheim",
+        "lat": 49.4057755,
+        "lon": 8.2011368
       },
       "status": "ok",
+      "hinweis": "",
       "spiel_url": "https://www.fussball.de/spiel/tsg-1849-deidesheim-ii-sv-gommersheim/-/spiel/0319RIK034000000VS5489BUVV628VP4"
     },
     {
@@ -191,6 +222,7 @@
       "gegner": "SpVgg 1951 Rödersheim",
       "spielstaette": null,
       "status": "verlegt",
+      "hinweis": "06.09.2026 23:59",
       "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-spvgg-1951-roedersheim/-/spiel/0319RIJVTC000000VS5489BUVV628VP4"
     },
     {
@@ -203,9 +235,12 @@
       "spielstaette": {
         "name": "iVM-Arena Maikammer",
         "adresse": "Wiesenstraße 13, 67487 Maikammer",
-        "ort": "Maikammer"
+        "ort": "Maikammer",
+        "lat": 49.30094,
+        "lon": 8.13267
       },
       "status": "ok",
+      "hinweis": "",
       "spiel_url": "https://www.fussball.de/spiel/tus-1920-maikammer-ii-sv-gommersheim/-/spiel/0319RIJVAC000000VS5489BUVV628VP4"
     },
     {
@@ -218,9 +253,12 @@
       "spielstaette": {
         "name": "Gommersheim Rasen 1",
         "adresse": "Gartenstr., 67377 Gommersheim",
-        "ort": "Gommersheim"
+        "ort": "Gommersheim",
+        "lat": 49.2899325,
+        "lon": 8.2679974
       },
       "status": "ok",
+      "hinweis": "",
       "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-vfb-hassloch-ii/-/spiel/0319RIJV7S000000VS5489BUVV628VP4"
     },
     {
@@ -233,9 +271,12 @@
       "spielstaette": {
         "name": "St. Martin Rasenplatz",
         "adresse": "Im Dörnel, 67487 St. Martin",
-        "ort": "St. Martin"
+        "ort": "St. Martin",
+        "lat": 49.3037358,
+        "lon": 8.1042832
       },
       "status": "ok",
+      "hinweis": "",
       "spiel_url": "https://www.fussball.de/spiel/tus-1893-st-martin-sv-gommersheim/-/spiel/0319RIJURS000000VS5489BUVV628VP4"
     },
     {
@@ -247,6 +288,7 @@
       "gegner": "TuS 1893 St. Martin",
       "spielstaette": null,
       "status": "verlegt",
+      "hinweis": "25.09.2026 19:30",
       "spiel_url": "https://www.fussball.de/spiel/tus-1893-st-martin-sv-gommersheim/-/spiel/0319RIJURS000000VS5489BUVV628VP4"
     },
     {
@@ -259,9 +301,12 @@
       "spielstaette": {
         "name": "Gommersheim Rasen 1",
         "adresse": "Gartenstr., 67377 Gommersheim",
-        "ort": "Gommersheim"
+        "ort": "Gommersheim",
+        "lat": 49.2899325,
+        "lon": 8.2679974
       },
       "status": "ok",
+      "hinweis": "",
       "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-sv-1930-rot-weiss-seebach-ii/-/spiel/0319RIJUIK000000VS5489BUVV628VP4"
     },
     {
@@ -274,9 +319,12 @@
       "spielstaette": {
         "name": "Geinsheim Rasen 2",
         "adresse": "Am Wäldchen, 67435 Neustadt an der Weinstraße",
-        "ort": "Neustadt an der Weinstraße"
+        "ort": "Neustadt an der Weinstraße",
+        "lat": 49.3092413,
+        "lon": 8.2807988
       },
       "status": "ok",
+      "hinweis": "",
       "spiel_url": "https://www.fussball.de/spiel/sv-geinsheim-ii-sv-gommersheim/-/spiel/0319RIJU5S000000VS5489BUVV628VP4"
     },
     {
@@ -289,9 +337,12 @@
       "spielstaette": {
         "name": "Gommersheim Rasen 1",
         "adresse": "Gartenstr., 67377 Gommersheim",
-        "ort": "Gommersheim"
+        "ort": "Gommersheim",
+        "lat": 49.2899325,
+        "lon": 8.2679974
       },
       "status": "ok",
+      "hinweis": "",
       "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-sg-mussbach/-/spiel/0319RIJU0K000000VS5489BUVV628VP4"
     },
     {
@@ -304,9 +355,12 @@
       "spielstaette": {
         "name": "TuS Lachen-Speyerdorf Rasenplatz 2",
         "adresse": "Conrad-Freytag-Str. 19, 67435 Neustadt an der Weinstraße",
-        "ort": "Neustadt an der Weinstraße"
+        "ort": "Neustadt an der Weinstraße",
+        "lat": 49.3291509,
+        "lon": 8.2106224
       },
       "status": "ok",
+      "hinweis": "",
       "spiel_url": "https://www.fussball.de/spiel/sg-lachen-speyerdorf-duttweiler-sg-vorderpfalz-sv-gommersheim/-/spiel/0319RIJTJG000000VS5489BUVV628VP4"
     },
     {
@@ -319,9 +373,12 @@
       "spielstaette": {
         "name": "Gommersheim Rasen 1",
         "adresse": "Gartenstr., 67377 Gommersheim",
-        "ort": "Gommersheim"
+        "ort": "Gommersheim",
+        "lat": 49.2899325,
+        "lon": 8.2679974
       },
       "status": "ok",
+      "hinweis": "",
       "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-1-fc-23-hambach/-/spiel/0319RIJTGC000000VS5489BUVV628VP4"
     },
     {
@@ -334,9 +391,12 @@
       "spielstaette": {
         "name": "Niederkirchen Rasenplatz I Stadion",
         "adresse": "Am Sportgelände, 67150 Niederkirchen",
-        "ort": "Niederkirchen"
+        "ort": "Niederkirchen",
+        "lat": 49.4101622,
+        "lon": 8.2210757
       },
       "status": "ok",
+      "hinweis": "",
       "spiel_url": "https://www.fussball.de/spiel/tus-niederkirchen-2-sv-gommersheim/-/spiel/0319RIJT20000000VS5489BUVV628VP4"
     },
     {
@@ -349,9 +409,12 @@
       "spielstaette": {
         "name": "Gommersheim Rasen 1",
         "adresse": "Gartenstr., 67377 Gommersheim",
-        "ort": "Gommersheim"
+        "ort": "Gommersheim",
+        "lat": 49.2899325,
+        "lon": 8.2679974
       },
       "status": "ok",
+      "hinweis": "",
       "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-sv-schoental/-/spiel/0319RIK9MC000000VS5489BUVV628VP4"
     },
     {
@@ -363,6 +426,7 @@
       "gegner": "1. FC 08 Hassloch II",
       "spielstaette": null,
       "status": "verlegt",
+      "hinweis": "06.12.2026 14:30",
       "spiel_url": "https://www.fussball.de/spiel/1-fc-08-hassloch-ii-sv-gommersheim/-/spiel/0319RIK9JK000000VS5489BUVV628VP4"
     },
     {
@@ -375,9 +439,12 @@
       "spielstaette": {
         "name": "Gommersheim Rasen 1",
         "adresse": "Gartenstr., 67377 Gommersheim",
-        "ort": "Gommersheim"
+        "ort": "Gommersheim",
+        "lat": 49.2899325,
+        "lon": 8.2679974
       },
       "status": "ok",
+      "hinweis": "",
       "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-sg-esthal-weidenthal-frankenstein/-/spiel/0319RIK8Q8000000VS5489BUVV628VP4"
     },
     {
@@ -390,9 +457,12 @@
       "spielstaette": {
         "name": "FC 08 Haßloch",
         "adresse": "Rasenplatz 1, Adam-Stegerwald-Str. 1, 67454 Haßloch",
-        "ort": "Haßloch"
+        "ort": "Haßloch",
+        "lat": 49.3504921,
+        "lon": 8.2662934
       },
       "status": "ok",
+      "hinweis": "",
       "spiel_url": "https://www.fussball.de/spiel/1-fc-08-hassloch-ii-sv-gommersheim/-/spiel/0319RIK9JK000000VS5489BUVV628VP4"
     },
     {
@@ -405,9 +475,12 @@
       "spielstaette": {
         "name": "Edenkoben Kunstrasen",
         "adresse": "Luitpoldstraße, 67480 Edenkoben",
-        "ort": "Edenkoben"
+        "ort": "Edenkoben",
+        "lat": 49.2836802,
+        "lon": 8.1300609
       },
       "status": "ok",
+      "hinweis": "",
       "spiel_url": "https://www.fussball.de/spiel/spvgg-1920-edenkoben-sv-gommersheim/-/spiel/032QRPSI0G000000VS5489BUVU5G371E"
     },
     {
@@ -420,9 +493,12 @@
       "spielstaette": {
         "name": "Bellheim Kunstrasenplatz",
         "adresse": "Zeiskamer Str., 76756 Bellheim",
-        "ort": "Bellheim"
+        "ort": "Bellheim",
+        "lat": 49.1940901,
+        "lon": 8.279426
       },
       "status": "ok",
+      "hinweis": "",
       "spiel_url": "https://www.fussball.de/spiel/fc-phoenix-bellheim-ii-sv-gommersheim/-/spiel/032SNV4K4C000000VS5489BTVV1E3JJR"
     },
     {
@@ -435,9 +511,12 @@
       "spielstaette": {
         "name": "Ruppertsberg Rasenplatz",
         "adresse": "Hauptstr. 72, 67152 Ruppertsberg",
-        "ort": "Ruppertsberg"
+        "ort": "Ruppertsberg",
+        "lat": 49.3993501,
+        "lon": 8.2009196
       },
       "status": "ok",
+      "hinweis": "",
       "spiel_url": "https://www.fussball.de/spiel/tv-1894-ruppertsberg-sv-gommersheim/-/spiel/0319RIK8BS000000VS5489BUVV628VP4"
     },
     {
@@ -450,9 +529,12 @@
       "spielstaette": {
         "name": "Gommersheim Rasen 1",
         "adresse": "Gartenstr., 67377 Gommersheim",
-        "ort": "Gommersheim"
+        "ort": "Gommersheim",
+        "lat": 49.2899325,
+        "lon": 8.2679974
       },
       "status": "ok",
+      "hinweis": "",
       "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-tsg-1849-deidesheim-ii/-/spiel/0319RIK7C4000000VS5489BUVV628VP4"
     },
     {
@@ -465,9 +547,12 @@
       "spielstaette": {
         "name": "Gommersheim Rasen 1",
         "adresse": "Gartenstr., 67377 Gommersheim",
-        "ort": "Gommersheim"
+        "ort": "Gommersheim",
+        "lat": 49.2899325,
+        "lon": 8.2679974
       },
       "status": "ok",
+      "hinweis": "",
       "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-tus-1920-maikammer-ii/-/spiel/0319RIK62S000000VS5489BUVV628VP4"
     },
     {
@@ -480,9 +565,12 @@
       "spielstaette": {
         "name": "Haßloch VFB Kunstrasenplatz",
         "adresse": "August-Schön-Weg 8, 67454 Haßloch",
-        "ort": "Haßloch"
+        "ort": "Haßloch",
+        "lat": 49.3453879,
+        "lon": 8.262007
       },
       "status": "ok",
+      "hinweis": "",
       "spiel_url": "https://www.fussball.de/spiel/vfb-hassloch-ii-sv-gommersheim/-/spiel/0319RIK5U0000000VS5489BUVV628VP4"
     },
     {
@@ -495,9 +583,12 @@
       "spielstaette": {
         "name": "Gommersheim Rasen 1",
         "adresse": "Gartenstr., 67377 Gommersheim",
-        "ort": "Gommersheim"
+        "ort": "Gommersheim",
+        "lat": 49.2899325,
+        "lon": 8.2679974
       },
       "status": "ok",
+      "hinweis": "",
       "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-tus-1893-st-martin/-/spiel/0319RIK58C000000VS5489BUVV628VP4"
     },
     {
@@ -509,6 +600,7 @@
       "gegner": "SV 1930 Rot-Weiss Seebach II",
       "spielstaette": null,
       "status": "ok",
+      "hinweis": "",
       "spiel_url": "https://www.fussball.de/spiel/sv-1930-rot-weiss-seebach-ii-sv-gommersheim/-/spiel/0319RIK4PS000000VS5489BUVV628VP4"
     },
     {
@@ -521,9 +613,12 @@
       "spielstaette": {
         "name": "Gommersheim Rasen 1",
         "adresse": "Gartenstr., 67377 Gommersheim",
-        "ort": "Gommersheim"
+        "ort": "Gommersheim",
+        "lat": 49.2899325,
+        "lon": 8.2679974
       },
       "status": "ok",
+      "hinweis": "",
       "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-sv-geinsheim-ii/-/spiel/0319RIK438000000VS5489BUVV628VP4"
     },
     {
@@ -536,9 +631,12 @@
       "spielstaette": {
         "name": "Mußbach Rasenplatz 1",
         "adresse": "Heidweg 12, 67435 Neustadt an der Weinstraße",
-        "ort": "Neustadt an der Weinstraße"
+        "ort": "Neustadt an der Weinstraße",
+        "lat": 49.362348,
+        "lon": 8.1759289
       },
       "status": "ok",
+      "hinweis": "",
       "spiel_url": "https://www.fussball.de/spiel/sg-mussbach-sv-gommersheim/-/spiel/0319RIK3PC000000VS5489BUVV628VP4"
     },
     {
@@ -551,9 +649,12 @@
       "spielstaette": {
         "name": "Gommersheim Rasen 1",
         "adresse": "Gartenstr., 67377 Gommersheim",
-        "ort": "Gommersheim"
+        "ort": "Gommersheim",
+        "lat": 49.2899325,
+        "lon": 8.2679974
       },
       "status": "ok",
+      "hinweis": "",
       "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-sg-lachen-speyerdorf-duttweiler-sg-vorderpfalz/-/spiel/0319RIK2VS000000VS5489BUVV628VP4"
     },
     {
@@ -566,9 +667,12 @@
       "spielstaette": {
         "name": "Hambach Kunstrasenplatz",
         "adresse": "Diedesfelder Weg 89, 67434 Neustadt an der Weinstraße",
-        "ort": "Neustadt an der Weinstraße"
+        "ort": "Neustadt an der Weinstraße",
+        "lat": 49.3312277,
+        "lon": 8.1355562
       },
       "status": "ok",
+      "hinweis": "",
       "spiel_url": "https://www.fussball.de/spiel/1-fc-23-hambach-sv-gommersheim/-/spiel/0319RIK2PC000000VS5489BUVV628VP4"
     },
     {
@@ -581,9 +685,12 @@
       "spielstaette": {
         "name": "Gommersheim Rasen 1",
         "adresse": "Gartenstr., 67377 Gommersheim",
-        "ort": "Gommersheim"
+        "ort": "Gommersheim",
+        "lat": 49.2899325,
+        "lon": 8.2679974
       },
       "status": "ok",
+      "hinweis": "",
       "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-tus-niederkirchen-2/-/spiel/0319RIK1V0000000VS5489BUVV628VP4"
     }
   ]
