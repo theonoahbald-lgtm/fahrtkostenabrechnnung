@@ -1,0 +1,721 @@
+{
+  "saison": "2526",
+  "stand": "2026-12-09T14:53:48Z",
+  "team_id": "011MIBO2CG000000VTVG0001VTR8C1K7",
+  "spiele": [
+    {
+      "id": "02TJ4P7C7G000000VS5489BTVV9SFN07",
+      "datum": "2025-07-06",
+      "uhrzeit": "15:00",
+      "wettbewerb": "Kreisfreundschaftsspiele",
+      "heim": false,
+      "gegner": "SpVgg. RW Speyer",
+      "spielstaette": {
+        "name": "Speyer RW Rasen",
+        "adresse": "Kuhweide, 67346 Speyer",
+        "ort": "Speyer"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/spvgg-rw-speyer-sv-gommersheim/-/spiel/02TJ4P7C7G000000VS5489BTVV9SFN07"
+    },
+    {
+      "id": "02TET69F8S000000VS5489BUVS7GO5S8",
+      "datum": "2025-07-09",
+      "uhrzeit": "19:00",
+      "wettbewerb": "Kreisfreundschaftsspiele",
+      "heim": true,
+      "gegner": "SV Altdorf-Böbingen / JSG Gäu",
+      "spielstaette": {
+        "name": "Gommersheim Rasen 1",
+        "adresse": "Gartenstr., 67377 Gommersheim",
+        "ort": "Gommersheim"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-sv-altdorf-boebingen-jsg-gaeu/-/spiel/02TET69F8S000000VS5489BUVS7GO5S8"
+    },
+    {
+      "id": "02TNBANJ9C000000VS5489BTVV0LE4BT",
+      "datum": "2025-07-15",
+      "uhrzeit": "19:45",
+      "wettbewerb": "Vereinsturnier",
+      "heim": true,
+      "gegner": "1. FC 08 Hassloch II",
+      "spielstaette": {
+        "name": "Hanhofen Rasen 1",
+        "adresse": "Am Vereinsgelände 2, 67374 Hanhofen",
+        "ort": "Hanhofen"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-1-fc-08-hassloch-ii/-/spiel/02TNBANJ9C000000VS5489BTVV0LE4BT"
+    },
+    {
+      "id": "02TNBANJ70000000VS5489BTVV0LE4BT",
+      "datum": "2025-07-16",
+      "uhrzeit": "18:30",
+      "wettbewerb": "Vereinsturnier",
+      "heim": true,
+      "gegner": "FV Heiligenstein II",
+      "spielstaette": {
+        "name": "Hanhofen Rasen 1",
+        "adresse": "Am Vereinsgelände 2, 67374 Hanhofen",
+        "ort": "Hanhofen"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-fv-heiligenstein-ii/-/spiel/02TNBANJ70000000VS5489BTVV0LE4BT"
+    },
+    {
+      "id": "02TQPFCLRS000000VS5489BUVVJ8R9DS",
+      "datum": "2025-07-17",
+      "uhrzeit": "19:45",
+      "wettbewerb": "Vereinsturnier",
+      "heim": false,
+      "gegner": "ASV Schwegenheim",
+      "spielstaette": null,
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/asv-schwegenheim-sv-gommersheim/-/spiel/02TQPFCLRS000000VS5489BUVVJ8R9DS"
+    },
+    {
+      "id": "02TNBENCDC000000VS5489BTVV0LE4BT",
+      "datum": "2025-07-19",
+      "uhrzeit": "19:00",
+      "wettbewerb": "Vereinsturnier",
+      "heim": false,
+      "gegner": "SV Altdorf-Böbingen",
+      "spielstaette": {
+        "name": "Hanhofen Rasen 1",
+        "adresse": "Am Vereinsgelände 2, 67374 Hanhofen",
+        "ort": "Hanhofen"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/sv-altdorf-boebingen-sv-gommersheim/-/spiel/02TNBENCDC000000VS5489BTVV0LE4BT"
+    },
+    {
+      "id": "02TIH2HVSK000000VS5489BUVVSMDEIN",
+      "datum": "2025-07-20",
+      "uhrzeit": "17:00",
+      "wettbewerb": "Kreisfreundschaftsspiele",
+      "heim": true,
+      "gegner": "TSV Venningen-Fischlingen",
+      "spielstaette": null,
+      "status": "abgesagt",
+      "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-tsv-venningen-fischlingen/-/spiel/02TIH2HVSK000000VS5489BUVVSMDEIN"
+    },
+    {
+      "id": "02TJFTCJSO000000VS5489BUVVSMDEIN",
+      "datum": "2025-07-21",
+      "uhrzeit": "18:30",
+      "wettbewerb": "Südwestdeutscher-Pokal",
+      "heim": true,
+      "gegner": "TSG 1849 Deidesheim",
+      "spielstaette": {
+        "name": "Gommersheim Rasen 1",
+        "adresse": "Gartenstr., 67377 Gommersheim",
+        "ort": "Gommersheim"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-tsg-1849-deidesheim/-/spiel/02TJFTCJSO000000VS5489BUVVSMDEIN"
+    },
+    {
+      "id": "02TL1JOMA8000000VS5489BTVV03720K",
+      "datum": "2025-08-03",
+      "uhrzeit": "15:00",
+      "wettbewerb": "A-Klasse",
+      "heim": true,
+      "gegner": "FSV Schifferstadt II",
+      "spielstaette": {
+        "name": "Gommersheim Rasen 1",
+        "adresse": "Gartenstr., 67377 Gommersheim",
+        "ort": "Gommersheim"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-fsv-schifferstadt-ii/-/spiel/02TL1JOMA8000000VS5489BTVV03720K"
+    },
+    {
+      "id": "02TL1JOLQ4000000VS5489BTVV03720K",
+      "datum": "2025-08-10",
+      "uhrzeit": "14:45",
+      "wettbewerb": "A-Klasse",
+      "heim": false,
+      "gegner": "SV 1930 Rot-Weiss Seebach",
+      "spielstaette": {
+        "name": "Seebach Kunstrasen",
+        "adresse": "Im Meisterwasental, 67098 Bad Dürkheim",
+        "ort": "Bad Dürkheim"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/sv-1930-rot-weiss-seebach-sv-gommersheim/-/spiel/02TL1JOLQ4000000VS5489BTVV03720K"
+    },
+    {
+      "id": "02U1BB9G6S000000VS5489BTVVM6UQRM",
+      "datum": "2025-08-13",
+      "uhrzeit": "19:30",
+      "wettbewerb": "Kreispokal",
+      "heim": true,
+      "gegner": "ASV Harthausen",
+      "spielstaette": {
+        "name": "Gommersheim Rasen 1",
+        "adresse": "Gartenstr., 67377 Gommersheim",
+        "ort": "Gommersheim"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-asv-harthausen/-/spiel/02U1BB9G6S000000VS5489BTVVM6UQRM"
+    },
+    {
+      "id": "02TL1JOLC8000000VS5489BTVV03720K",
+      "datum": "2025-08-17",
+      "uhrzeit": "15:00",
+      "wettbewerb": "A-Klasse",
+      "heim": true,
+      "gegner": "TuS Niederkirchen",
+      "spielstaette": {
+        "name": "Gommersheim Rasen 1",
+        "adresse": "Gartenstr., 67377 Gommersheim",
+        "ort": "Gommersheim"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-tus-niederkirchen/-/spiel/02TL1JOLC8000000VS5489BTVV03720K"
+    },
+    {
+      "id": "02TL1JOKQ8000000VS5489BTVV03720K",
+      "datum": "2025-08-22",
+      "uhrzeit": "19:30",
+      "wettbewerb": "A-Klasse",
+      "heim": false,
+      "gegner": "TuS 1920 Maikammer",
+      "spielstaette": {
+        "name": "iVM-Arena Maikammer",
+        "adresse": "Wiesenstraße 13, 67487 Maikammer",
+        "ort": "Maikammer"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/tus-1920-maikammer-sv-gommersheim/-/spiel/02TL1JOKQ8000000VS5489BTVV03720K"
+    },
+    {
+      "id": "02TL1JOKQ8000000VS5489BTVV03720K",
+      "datum": "2025-08-24",
+      "uhrzeit": "15:00",
+      "wettbewerb": "A-Klasse",
+      "heim": false,
+      "gegner": "TuS 1920 Maikammer",
+      "spielstaette": null,
+      "status": "verlegt",
+      "spiel_url": "https://www.fussball.de/spiel/tus-1920-maikammer-sv-gommersheim/-/spiel/02TL1JOKQ8000000VS5489BTVV03720K"
+    },
+    {
+      "id": "02TL1JOKHO000000VS5489BTVV03720K",
+      "datum": "2025-08-31",
+      "uhrzeit": "15:30",
+      "wettbewerb": "A-Klasse",
+      "heim": true,
+      "gegner": "FV Heiligenstein",
+      "spielstaette": {
+        "name": "Gommersheim Rasen 1",
+        "adresse": "Gartenstr., 67377 Gommersheim",
+        "ort": "Gommersheim"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-fv-heiligenstein/-/spiel/02TL1JOKHO000000VS5489BTVV03720K"
+    },
+    {
+      "id": "02TL1JOKA8000000VS5489BTVV03720K",
+      "datum": "2025-09-07",
+      "uhrzeit": "15:30",
+      "wettbewerb": "A-Klasse",
+      "heim": false,
+      "gegner": "ASV Harthausen",
+      "spielstaette": {
+        "name": "Harthausen Rasen",
+        "adresse": "Heilsbruckweg 3, 67376 Harthausen",
+        "ort": "Harthausen"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/asv-harthausen-sv-gommersheim/-/spiel/02TL1JOKA8000000VS5489BTVV03720K"
+    },
+    {
+      "id": "02TL1JOJQK000000VS5489BTVV03720K",
+      "datum": "2025-09-14",
+      "uhrzeit": "15:00",
+      "wettbewerb": "A-Klasse",
+      "heim": true,
+      "gegner": "FV Berghausen",
+      "spielstaette": {
+        "name": "Gommersheim Rasen 1",
+        "adresse": "Gartenstr., 67377 Gommersheim",
+        "ort": "Gommersheim"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-fv-berghausen/-/spiel/02TL1JOJQK000000VS5489BTVV03720K"
+    },
+    {
+      "id": "02TL1JOJ1C000000VS5489BTVV03720K",
+      "datum": "2025-09-24",
+      "uhrzeit": "19:30",
+      "wettbewerb": "A-Klasse",
+      "heim": false,
+      "gegner": "VfB Hassloch",
+      "spielstaette": {
+        "name": "Haßloch VFB Kunstrasenplatz",
+        "adresse": "August-Schön-Weg 8, 67454 Haßloch",
+        "ort": "Haßloch"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/vfb-hassloch-sv-gommersheim/-/spiel/02TL1JOJ1C000000VS5489BTVV03720K"
+    },
+    {
+      "id": "02TL1JOIR8000000VS5489BTVV03720K",
+      "datum": "2025-10-05",
+      "uhrzeit": "15:00",
+      "wettbewerb": "A-Klasse",
+      "heim": true,
+      "gegner": "FV Dudenhofen III",
+      "spielstaette": {
+        "name": "Gommersheim Rasen 1",
+        "adresse": "Gartenstr., 67377 Gommersheim",
+        "ort": "Gommersheim"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-fv-dudenhofen-iii/-/spiel/02TL1JOIR8000000VS5489BTVV03720K"
+    },
+    {
+      "id": "02TL1JOIFC000000VS5489BTVV03720K",
+      "datum": "2025-10-12",
+      "uhrzeit": "15:00",
+      "wettbewerb": "A-Klasse",
+      "heim": false,
+      "gegner": "SV Altdorf-Böbingen",
+      "spielstaette": {
+        "name": "Altdorf-Böbingen Rasenplatz",
+        "adresse": "Schulstraße, 67482 Altdorf",
+        "ort": "Altdorf"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/sv-altdorf-boebingen-sv-gommersheim/-/spiel/02TL1JOIFC000000VS5489BTVV03720K"
+    },
+    {
+      "id": "02TL1JOI8S000000VS5489BTVV03720K",
+      "datum": "2025-10-19",
+      "uhrzeit": "15:00",
+      "wettbewerb": "A-Klasse",
+      "heim": true,
+      "gegner": "Südhaardter SV",
+      "spielstaette": {
+        "name": "Gommersheim Rasen 1",
+        "adresse": "Gartenstr., 67377 Gommersheim",
+        "ort": "Gommersheim"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-suedhaardter-sv/-/spiel/02TL1JOI8S000000VS5489BTVV03720K"
+    },
+    {
+      "id": "02TL1JOI1C000000VS5489BTVV03720K",
+      "datum": "2025-10-26",
+      "uhrzeit": "15:00",
+      "wettbewerb": "A-Klasse",
+      "heim": false,
+      "gegner": "SG Limburgerhof",
+      "spielstaette": {
+        "name": "Limburgerhof Rasen",
+        "adresse": "Hermann-Löns-Weg 2c, 67117 Limburgerhof",
+        "ort": "Limburgerhof"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/sg-limburgerhof-sv-gommersheim/-/spiel/02TL1JOI1C000000VS5489BTVV03720K"
+    },
+    {
+      "id": "02TL1JOHM0000000VS5489BTVV03720K",
+      "datum": "2025-11-02",
+      "uhrzeit": "15:00",
+      "wettbewerb": "A-Klasse",
+      "heim": true,
+      "gegner": "FG 08 Mutterstadt II",
+      "spielstaette": {
+        "name": "Gommersheim Rasen 1",
+        "adresse": "Gartenstr., 67377 Gommersheim",
+        "ort": "Gommersheim"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-fg-08-mutterstadt-ii/-/spiel/02TL1JOHM0000000VS5489BTVV03720K"
+    },
+    {
+      "id": "02TL1JOHFC000000VS5489BTVV03720K",
+      "datum": "2025-11-09",
+      "uhrzeit": "13:30",
+      "wettbewerb": "A-Klasse",
+      "heim": false,
+      "gegner": "FC Speyer 09 II",
+      "spielstaette": {
+        "name": "soNachhaltig Sportpark Kunstrasen Platz 3",
+        "adresse": "Raiffeisenstraße 11, 67346 Speyer",
+        "ort": "Speyer"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/fc-speyer-09-ii-sv-gommersheim/-/spiel/02TL1JOHFC000000VS5489BTVV03720K"
+    },
+    {
+      "id": "02TL1JOUR4000000VS5489BTVV03720K",
+      "datum": "2025-11-16",
+      "uhrzeit": "15:00",
+      "wettbewerb": "A-Klasse",
+      "heim": false,
+      "gegner": "FSV Schifferstadt II",
+      "spielstaette": {
+        "name": "Schifferstadt FSV Rasen 1",
+        "adresse": "Dudenhofener Str. 8, 67105 Schifferstadt",
+        "ort": "Schifferstadt"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/fsv-schifferstadt-ii-sv-gommersheim/-/spiel/02TL1JOUR4000000VS5489BTVV03720K"
+    },
+    {
+      "id": "02TL1JOU38000000VS5489BTVV03720K",
+      "datum": "2025-11-23",
+      "uhrzeit": "15:00",
+      "wettbewerb": "A-Klasse",
+      "heim": true,
+      "gegner": "SV 1930 Rot-Weiss Seebach",
+      "spielstaette": null,
+      "status": "verlegt",
+      "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-sv-1930-rot-weiss-seebach/-/spiel/02TL1JOU38000000VS5489BTVV03720K"
+    },
+    {
+      "id": "02TL1JOTF4000000VS5489BTVV03720K",
+      "datum": "2025-11-30",
+      "uhrzeit": "15:30",
+      "wettbewerb": "A-Klasse",
+      "heim": false,
+      "gegner": "TuS Niederkirchen",
+      "spielstaette": {
+        "name": "Niederkirchen Rasenplatz I Stadion",
+        "adresse": "Am Sportgelände, 67150 Niederkirchen",
+        "ort": "Niederkirchen"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/tus-niederkirchen-sv-gommersheim/-/spiel/02TL1JOTF4000000VS5489BTVV03720K"
+    },
+    {
+      "id": "02V5CJC4QC000000VS5489BTVTPSMQD8",
+      "datum": "2026-01-18",
+      "uhrzeit": "14:00",
+      "wettbewerb": "Kreisfreundschaftsspiele",
+      "heim": false,
+      "gegner": "FC Phönix Bellheim II",
+      "spielstaette": {
+        "name": "Bellheim Kunstrasenplatz",
+        "adresse": "Zeiskamer Str., 76756 Bellheim",
+        "ort": "Bellheim"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/fc-phoenix-bellheim-ii-sv-gommersheim/-/spiel/02V5CJC4QC000000VS5489BTVTPSMQD8"
+    },
+    {
+      "id": "02VCDHM12O000000VS5489BUVVS4GHTL",
+      "datum": "2026-01-25",
+      "uhrzeit": "15:00",
+      "wettbewerb": "Kreisfreundschaftsspiele",
+      "heim": false,
+      "gegner": "FC Arminia Lu'hafen II",
+      "spielstaette": {
+        "name": "Bezirkssportanlage Rheingönheim Kunstrasen 1",
+        "adresse": "Hoher Weg 88, 67065 Ludwigshafen am Rhein",
+        "ort": "Ludwigshafen am Rhein"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/fc-arminia-lu%27hafen-ii-sv-gommersheim/-/spiel/02VCDHM12O000000VS5489BUVVS4GHTL"
+    },
+    {
+      "id": "02V7KFI5UK000000VS5489BUVVB0UT5I",
+      "datum": "2026-01-31",
+      "uhrzeit": "17:00",
+      "wettbewerb": "Kreisfreundschaftsspiele",
+      "heim": false,
+      "gegner": "DJK-SV Phönix Schifferstadt II",
+      "spielstaette": {
+        "name": "Schifferstadt Phönix Kunstr.",
+        "adresse": "Speyerer Str. 147, 67105 Schifferstadt",
+        "ort": "Schifferstadt"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/djk-sv-phoenix-schifferstadt-ii-sv-gommersheim/-/spiel/02V7KFI5UK000000VS5489BUVVB0UT5I"
+    },
+    {
+      "id": "02V7KEV0QK000000VS5489BUVVB0UT5I",
+      "datum": "2026-02-08",
+      "uhrzeit": "15:00",
+      "wettbewerb": "Kreisfreundschaftsspiele",
+      "heim": false,
+      "gegner": "SG Neidenfels/Lambrecht",
+      "spielstaette": {
+        "name": "Neidenfels Kunstrasen",
+        "adresse": "Zwerlenbachstraße 57, 67468 Neidenfels",
+        "ort": "Neidenfels"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/sg-neidenfels-lambrecht-sv-gommersheim/-/spiel/02V7KEV0QK000000VS5489BUVVB0UT5I"
+    },
+    {
+      "id": "02UPRIMGQ0000000VS5489BUVTEK9G46",
+      "datum": "2026-02-11",
+      "uhrzeit": "19:30",
+      "wettbewerb": "Kreisfreundschaftsspiele",
+      "heim": false,
+      "gegner": "FSV Freimersheim",
+      "spielstaette": null,
+      "status": "abgesagt",
+      "spiel_url": "https://www.fussball.de/spiel/fsv-freimersheim-sv-gommersheim/-/spiel/02UPRIMGQ0000000VS5489BUVTEK9G46"
+    },
+    {
+      "id": "02VS51OVPC000000VS5489BUVUB1P7A6",
+      "datum": "2026-02-11",
+      "uhrzeit": "19:30",
+      "wettbewerb": "Kreisfreundschaftsspiele",
+      "heim": true,
+      "gegner": "FC Lustadt",
+      "spielstaette": null,
+      "status": "abgesagt",
+      "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-fc-lustadt/-/spiel/02VS51OVPC000000VS5489BUVUB1P7A6"
+    },
+    {
+      "id": "02V7MN7JP4000000VS5489BTVVBKR40A",
+      "datum": "2026-02-22",
+      "uhrzeit": "13:00",
+      "wettbewerb": "Kreisfreundschaftsspiele",
+      "heim": false,
+      "gegner": "1. FC 23 Hambach",
+      "spielstaette": {
+        "name": "Hambach Kunstrasenplatz",
+        "adresse": "Diedesfelder Weg 89, 67434 Neustadt an der Weinstraße",
+        "ort": "Neustadt an der Weinstraße"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/1-fc-23-hambach-sv-gommersheim/-/spiel/02V7MN7JP4000000VS5489BTVVBKR40A"
+    },
+    {
+      "id": "02TL1JOSIO000000VS5489BTVV03720K",
+      "datum": "2026-02-28",
+      "uhrzeit": "17:30",
+      "wettbewerb": "A-Klasse",
+      "heim": true,
+      "gegner": "TuS 1920 Maikammer",
+      "spielstaette": {
+        "name": "Gommersheim Rasen 1",
+        "adresse": "Gartenstr., 67377 Gommersheim",
+        "ort": "Gommersheim"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-tus-1920-maikammer/-/spiel/02TL1JOSIO000000VS5489BTVV03720K"
+    },
+    {
+      "id": "02TL1JOSIO000000VS5489BTVV03720K",
+      "datum": "2026-03-01",
+      "uhrzeit": "15:00",
+      "wettbewerb": "A-Klasse",
+      "heim": true,
+      "gegner": "TuS 1920 Maikammer",
+      "spielstaette": null,
+      "status": "verlegt",
+      "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-tus-1920-maikammer/-/spiel/02TL1JOSIO000000VS5489BTVV03720K"
+    },
+    {
+      "id": "02TL1JOS6C000000VS5489BTVV03720K",
+      "datum": "2026-03-08",
+      "uhrzeit": "15:00",
+      "wettbewerb": "A-Klasse",
+      "heim": false,
+      "gegner": "FV Heiligenstein",
+      "spielstaette": {
+        "name": "Heiligenstein Rasen 1",
+        "adresse": "In den Rauhweiden 50, 67354 Römerberg",
+        "ort": "Römerberg"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/fv-heiligenstein-sv-gommersheim/-/spiel/02TL1JOS6C000000VS5489BTVV03720K"
+    },
+    {
+      "id": "02TL1JOU38000000VS5489BTVV03720K",
+      "datum": "2026-03-10",
+      "uhrzeit": "19:30",
+      "wettbewerb": "A-Klasse",
+      "heim": true,
+      "gegner": "SV 1930 Rot-Weiss Seebach",
+      "spielstaette": {
+        "name": "Gommersheim Rasen 2",
+        "adresse": "Gartenstr., 67377 Gommersheim",
+        "ort": "Gommersheim"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-sv-1930-rot-weiss-seebach/-/spiel/02TL1JOU38000000VS5489BTVV03720K"
+    },
+    {
+      "id": "02TL1JORQ0000000VS5489BTVV03720K",
+      "datum": "2026-03-15",
+      "uhrzeit": "15:00",
+      "wettbewerb": "A-Klasse",
+      "heim": true,
+      "gegner": "ASV Harthausen",
+      "spielstaette": {
+        "name": "Gommersheim Rasen 1",
+        "adresse": "Gartenstr., 67377 Gommersheim",
+        "ort": "Gommersheim"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-asv-harthausen/-/spiel/02TL1JORQ0000000VS5489BTVV03720K"
+    },
+    {
+      "id": "02TL1JOQVK000000VS5489BTVV03720K",
+      "datum": "2026-03-22",
+      "uhrzeit": "15:00",
+      "wettbewerb": "A-Klasse",
+      "heim": false,
+      "gegner": "FV Berghausen",
+      "spielstaette": {
+        "name": "Berghausen Rasen 1",
+        "adresse": "Große Hohl, 67354 Römerberg",
+        "ort": "Römerberg"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/fv-berghausen-sv-gommersheim/-/spiel/02TL1JOQVK000000VS5489BTVV03720K"
+    },
+    {
+      "id": "02TL1JOPK4000000VS5489BTVV03720K",
+      "datum": "2026-04-12",
+      "uhrzeit": "15:00",
+      "wettbewerb": "A-Klasse",
+      "heim": true,
+      "gegner": "VfB Hassloch",
+      "spielstaette": {
+        "name": "Gommersheim Rasen 1",
+        "adresse": "Gartenstr., 67377 Gommersheim",
+        "ort": "Gommersheim"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-vfb-hassloch/-/spiel/02TL1JOPK4000000VS5489BTVV03720K"
+    },
+    {
+      "id": "02TL1JOP90000000VS5489BTVV03720K",
+      "datum": "2026-04-19",
+      "uhrzeit": "12:30",
+      "wettbewerb": "A-Klasse",
+      "heim": false,
+      "gegner": "FV Dudenhofen III",
+      "spielstaette": {
+        "name": "Dudenhofen Kunstrasenplatz",
+        "adresse": "Albrecht-Dürer-Str. 14, 67373 Dudenhofen",
+        "ort": "Dudenhofen"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/fv-dudenhofen-iii-sv-gommersheim/-/spiel/02TL1JOP90000000VS5489BTVV03720K"
+    },
+    {
+      "id": "02TL1JOOKG000000VS5489BTVV03720K",
+      "datum": "2026-04-26",
+      "uhrzeit": "15:00",
+      "wettbewerb": "A-Klasse",
+      "heim": true,
+      "gegner": "SV Altdorf-Böbingen",
+      "spielstaette": {
+        "name": "Gommersheim Rasen 1",
+        "adresse": "Gartenstr., 67377 Gommersheim",
+        "ort": "Gommersheim"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-sv-altdorf-boebingen/-/spiel/02TL1JOOKG000000VS5489BTVV03720K"
+    },
+    {
+      "id": "02TL1JOO8O000000VS5489BTVV03720K",
+      "datum": "2026-05-03",
+      "uhrzeit": "15:30",
+      "wettbewerb": "A-Klasse",
+      "heim": false,
+      "gegner": "Südhaardter SV",
+      "spielstaette": {
+        "name": "Hainfeld Rasenplatz",
+        "adresse": "Am Hofstück 2, 76835 Hainfeld",
+        "ort": "Hainfeld"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/suedhaardter-sv-sv-gommersheim/-/spiel/02TL1JOO8O000000VS5489BTVV03720K"
+    },
+    {
+      "id": "02TL1JONUC000000VS5489BTVV03720K",
+      "datum": "2026-05-10",
+      "uhrzeit": "15:00",
+      "wettbewerb": "A-Klasse",
+      "heim": true,
+      "gegner": "SG Limburgerhof",
+      "spielstaette": {
+        "name": "Gommersheim Rasen 1",
+        "adresse": "Gartenstr., 67377 Gommersheim",
+        "ort": "Gommersheim"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-sg-limburgerhof/-/spiel/02TL1JONUC000000VS5489BTVV03720K"
+    },
+    {
+      "id": "02TL1JON9S000000VS5489BTVV03720K",
+      "datum": "2026-05-17",
+      "uhrzeit": "12:00",
+      "wettbewerb": "A-Klasse",
+      "heim": false,
+      "gegner": "FG 08 Mutterstadt II",
+      "spielstaette": {
+        "name": "Mutterstadt Kunstrasen",
+        "adresse": "Waldstr. 49, 67112 Mutterstadt",
+        "ort": "Mutterstadt"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/fg-08-mutterstadt-ii-sv-gommersheim/-/spiel/02TL1JON9S000000VS5489BTVV03720K"
+    },
+    {
+      "id": "02TL1JOMT4000000VS5489BTVV03720K",
+      "datum": "2026-05-22",
+      "uhrzeit": "19:00",
+      "wettbewerb": "A-Klasse",
+      "heim": true,
+      "gegner": "FC Speyer 09 II",
+      "spielstaette": {
+        "name": "Gommersheim Rasen 1",
+        "adresse": "Gartenstr., 67377 Gommersheim",
+        "ort": "Gommersheim"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-fc-speyer-09-ii/-/spiel/02TL1JOMT4000000VS5489BTVV03720K"
+    },
+    {
+      "id": "02TL1JOMT4000000VS5489BTVV03720K",
+      "datum": "2026-05-24",
+      "uhrzeit": "15:00",
+      "wettbewerb": "A-Klasse",
+      "heim": true,
+      "gegner": "FC Speyer 09 II",
+      "spielstaette": null,
+      "status": "verlegt",
+      "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-fc-speyer-09-ii/-/spiel/02TL1JOMT4000000VS5489BTVV03720K"
+    },
+    {
+      "id": "0314LR7I6S000000VS5489BUVSBBVPEU",
+      "datum": "2026-06-25",
+      "uhrzeit": "19:30",
+      "wettbewerb": "Kreisfreundschaftsspiele",
+      "heim": true,
+      "gegner": "FV 1921 Haßloch",
+      "spielstaette": null,
+      "status": "abgesagt",
+      "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-fv-1921-hassloch/-/spiel/0314LR7I6S000000VS5489BUVSBBVPEU"
+    },
+    {
+      "id": "0315V20LPO000000VS5489BUVSBBVPEU",
+      "datum": "2026-06-25",
+      "uhrzeit": "19:30",
+      "wettbewerb": "Kreisfreundschaftsspiele",
+      "heim": true,
+      "gegner": "FV 1921 Haßloch",
+      "spielstaette": {
+        "name": "Gommersheim Rasen 2",
+        "adresse": "Gartenstr., 67377 Gommersheim",
+        "ort": "Gommersheim"
+      },
+      "status": "ok",
+      "spiel_url": "https://www.fussball.de/spiel/sv-gommersheim-fv-1921-hassloch/-/spiel/0315V20LPO000000VS5489BUVSBBVPEU"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "fahrtkostenabrechnung-svg",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/js/*.test.mjs\""
+  },
+  "devDependencies": {
+    "exceljs": "^4.4.0"
+  }
+}

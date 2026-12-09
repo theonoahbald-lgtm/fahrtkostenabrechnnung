@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fahrtkosten SV Gommersheim</title>
+  <meta name="theme-color" content="#c8102e">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="kopf">
+    <div>
+      <h1>Fahrtkosten</h1>
+      <p id="wer" class="klein"></p>
+    </div>
+    <button id="zahnrad" class="icon-btn" aria-label="Einstellungen" hidden>⚙︎</button>
+  </header>
+
+  <main>
+    <section id="einstellungen" hidden>
+      <h2>Deine Angaben</h2>
+      <p class="klein">Wird nur auf diesem Handy gespeichert.</p>
+      <form id="einst-form">
+        <label>Name <input name="name" required autocomplete="name" placeholder="Vorname Nachname"></label>
+        <label>Wohnort <input name="ort" required placeholder="z. B. Gommersheim"></label>
+        <label>Straße + Hausnr. <span class="klein">(optional)</span>
+          <input name="strasse" autocomplete="street-address" placeholder="z. B. Hauptstraße 5">
+        </label>
+        <p class="hinweis">Optional – genauer. Ort bzw. Adresse werden für die km-Berechnung an OpenStreetMap gesendet. Gespeichert wird nur auf diesem Handy.</p>
+        <p id="einst-status" class="status" role="status"></p>
+        <div class="knoepfe">
+          <button type="button" id="einst-abbrechen" class="zweit" hidden>Abbrechen</button>
+          <button type="submit">Speichern</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="monat" hidden>
+      <p id="startpunkt" class="klein"></p>
+      <nav class="monatsnav">
+        <button id="zurueck" class="icon-btn" aria-label="Vormonat">◀</button>
+        <h2 id="monatsname"></h2>
+        <button id="vor" class="icon-btn" aria-label="Nächster Monat">▶</button>
+      </nav>
+      <p id="spielplan-info" class="klein"></p>
+      <ul id="liste" class="liste"></ul>
+      <button id="hinzufuegen" class="zweit breit">+ Fahrt hinzufügen</button>
+    </section>
+  </main>
+
+  <footer id="fuss" class="fuss" hidden>
+    <div class="summe">Gesamt: <strong id="summe">0</strong> km <span id="anzahl" class="klein"></span></div>
+    <p id="export-status" class="status" role="status"></p>
+    <button id="export" class="breit">Excel herunterladen</button>
+  </footer>
+
+  <dialog id="dialog">
+    <form id="dialog-form" method="dialog">
+      <h2>Fahrt hinzufügen</h2>
+      <label>Datum <input type="date" name="datum" required></label>
+      <label>Ziel (Ort oder Adresse) <input name="ziel" required placeholder="z. B. Speyer"></label>
+      <label>Grund
+        <select name="grund">
+          <option>Training</option>
+          <option>Spiel</option>
+          <option>Sonstiges</option>
+        </select>
+      </label>
+      <div class="knoepfe">
+        <button type="button" id="dialog-abbrechen" class="zweit">Abbrechen</button>
+        <button type="submit" value="ok">Hinzufügen</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="vendor/exceljs.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

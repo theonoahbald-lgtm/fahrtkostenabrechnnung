@@ -1,0 +1,2475 @@
+<div data-ng-controller="AjaxController" id="id-team-matchplan-table">
+	<div data-toggle=".filter-toggle" class="team-matchplan-table-nav table-filter">
+		<div class="filter-toggle">Filter<span class="icon-open"></span><span class="icon-close"></span></div>
+		<div class="filter-content">
+			<form data-ajax-type="json" data-ajax-forced="{'offset':0}" data-ng-controller="AjaxController" data-ajax-target=".club-matchplan-table" data-ajax-defaults="{'max':10}" data-ajax-resource="https://www.fussball.de/ajax.team.matchplan/-/mime-type/JSON/mode/PAGE/prev-season-allowed/false/show-filter/false/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" data-ajax="replace" data-tracking="{'href':'https://www.fussball.de/ajax.team.matchplan/-/mime-type/JSON/mode/PAGE/prev-season-allowed/false/show-filter/false/team-id/011MIBO2CG000000VTVG0001VTR8C1K7'}">
+				<input name="team-id" type="hidden" value="011MIBO2CG000000VTVG0001VTR8C1K7">
+				<div class="row">
+					<div data-select-box="multiple" data-select-box-default="0" data-select-title="Wettbewerbe" class="select-wrapper" data-ajaxmodel="wettkampftyp" data-select-box-multiple="ausgewählt">
+						<select size="1" name="wettkampftyp" multiple>
+							<option value="-1">Alle</option>
+							<option value="1">Meisterschaften</option>
+							<option value="8">Pokale</option>
+							<option value="3">Turniere</option>
+							<option value="7">Freundschaftsspiele</option>
+							<option value="6">Privatspiele</option>
+							<option value="11">Futsal-Ligabetrieb</option>
+							<option value="2">Hallenturniere (Futsal)</option>
+							<option value="21">Beachsoccer-Meisterschaften</option>
+							<option value="9">Auswahlspiele</option>
+						</select>
+					</div>
+					<div data-select-box="multiple" data-select-box-default="0" data-select-title="Spiele" class="select-wrapper" data-ajaxmodel="match-type" data-select-box-multiple="ausgewählt">
+						<select size="1" name="match-type" multiple>
+							<option value="-1">Alle</option>
+							<option value="1">Heimspiele</option>
+							<option value="2">Auswärtsspiele</option>
+						</select>
+					</div>
+					<label data-checkbox="" class="checkbox" data-ajaxmodel="show-venues">
+						<span class="icon-verified"></span>
+						<input name="checked" checked="checked" type="checkbox" value="true">
+						<span class="label">Spielstätten <strong>anzeigen</strong></span>
+					</label>
+				</div>
+				<div class="row">
+					<div class="cal-group">
+						<div class="datepicker-wrapper">
+							<div data-ng-controller="MatchcalController" class="date datepicker label-wrapper">
+								<label for="matchplan-date-from">Von:</label>
+								<input data-ng-model="dt" data-ng-init="dt='2025-07-01'" name="datum-von" data-datepicker-popup="dd.MM.yyyy" data-is-open="opened" placeholder="Datum*" id="matchplan-date-from" type="text" value="" data-ajaxmodel="datum-von">
+								<label for="matchplan-date-from" data-ng-class="{'open':opened}"><span class="icon-matchcal"></span></label>
+							</div>
+						</div>
+						<div class="datepicker-wrapper">
+							<div data-ng-controller="MatchcalController" class="date datepicker label-wrapper">
+								<label for="matchplan-date-to">Bis:</label>
+								<input data-ng-model="dt" data-ng-init="dt='2026-06-30'" name="datum-bis" data-datepicker-popup="dd.MM.yyyy" data-is-open="opened" placeholder="Datum*" id="matchplan-date-to" type="text" value="" data-ajaxmodel="datum-bis">
+								<label for="matchplan-date-to" data-ng-class="{'open':opened}"><span class="icon-matchcal"></span></label>
+							</div>
+						</div>
+					</div>
+					<button type="submit" class="button button-primary">los</button>
+				</div>
+			</form>
+		</div>
+	</div>
+	<div class="table-container fixtures-matches-table club-matchplan-table">
+		<div class="hint-pre-publish"><span class="inner"><h5>Wichtiger Hinweis zum Spielplan</h5><p>Dieser Spielplan enthält vorläufige Spiele, die noch nicht vom Staffelleiter freigegeben worden sind. Bitte warte für weitere Informationen auf die finale Freigabe.</p></span></div>
+		<table class="table table-striped table-full-width">
+			<thead>
+				<tr class="thead hidden-small">
+					<th class="hidden-small">Datum | Zeit</th>
+					<th colspan="3">Wettbewerb</th>
+					<th colspan="2"><span class="hidden-small">Info</span></th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Sonntag, 06.07.2025 - 15:00 Uhr | Kreisfreundschaftsspiele</td>
+				</tr>
+				<tr class="odd row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">So, 06.07.25 |&nbsp;</span>15:00</td>
+					<td colspan="3" class="column-team">
+						<a>Kreisfreundschaftsspiele</a>
+					</td>
+					<td colspan="2">
+						<a>FS | 480014088</a>
+					</td>
+				</tr>
+				<tr class="odd">
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/spvgg-rw-speyer-spvgg-rw-1921-speyer-suedwest/-/saison/2526/team-id/011MI9V4RO000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SpVgg. RW Speyer" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBDG000059VV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SpVgg. RW Speyer
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/spvgg-rw-speyer-sv-gommersheim/-/spiel/02TJ4P7C7G000000VS5489BTVV9SFN07"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE672;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE6B3;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/spvgg-rw-speyer-sv-gommersheim/-/spiel/02TJ4P7C7G000000VS5489BTVV9SFN07"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="odd row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Rasenplatz, Speyer RW Rasen, Kuhweide, 67346 Speyer
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Mittwoch, 09.07.2025 - 19:00 Uhr | Kreisfreundschaftsspiele</td>
+				</tr>
+				<tr class="row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">Mi, 09.07.25 |&nbsp;</span>19:00</td>
+					<td colspan="3" class="column-team">
+						<a>Kreisfreundschaftsspiele</a>
+					</td>
+					<td colspan="2">
+						<a>FS | 480014009</a>
+					</td>
+				</tr>
+				<tr>
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/sv-altdorf-boebingen-jsg-gaeu-sv-altdorf-boebingen-ev-suedwest/-/saison/2526/team-id/02B9JS8F14000000VS5489B2VSA89EN7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Altdorf-Böbingen / JSG Gäu" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNB9O000000VV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Altdorf-Böbingen /&#8203; JSG Gäu
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-sv-altdorf-boebingen-jsg-gaeu/-/spiel/02TET69F8S000000VS5489BUVS7GO5S8"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE69A;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE654;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-sv-altdorf-boebingen-jsg-gaeu/-/spiel/02TET69F8S000000VS5489BUVS7GO5S8"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Rasenplatz, Gommersheim Rasen 1, Gartenstr., 67377 Gommersheim
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Dienstag, 15.07.2025 - 19:45 Uhr | Vereinsturnier</td>
+				</tr>
+				<tr class="odd row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">Di, 15.07.25 |&nbsp;</span>19:45</td>
+					<td colspan="3" class="column-team">
+						<a>Vereinsturnier</a>
+					</td>
+					<td colspan="2">
+						<a>TU | 970155005</a>
+					</td>
+				</tr>
+				<tr class="odd">
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/1-fc-08-hassloch-ii-1-fc-08-hassloch-suedwest/-/saison/2526/team-id/01DNE921SK000000VV0AG811VUHA37O7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="1. FC 08 Hassloch II" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBC800000AVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								1. FC 08 Hassloch II
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-1-fc-08-hassloch-ii/-/spiel/02TNBANJ9C000000VS5489BTVV0LE4BT"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE666;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE659;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-1-fc-08-hassloch-ii/-/spiel/02TNBANJ9C000000VS5489BTVV0LE4BT"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="odd row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Rasenplatz, Hanhofen Rasen 1, Am Vereinsgelände 2, 67374 Hanhofen
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Dienstag, 15.07.2025 -  Uhr | Vereinsturnier</td>
+				</tr>
+				<tr class="row-competition hidden-small">
+					<td class="column-date"></td>
+					<td colspan="3" class="column-team">
+						<a>Vereinsturnier</a>
+					</td>
+					<td colspan="2">
+						<a>TU | 970155004</a>
+					</td>
+				</tr>
+				<tr>
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border"><span class="info-text">spielfrei</span></td>
+					<td class="column-score"></td>
+					<td class="column-detail"></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Mittwoch, 16.07.2025 - 18:30 Uhr | Vereinsturnier</td>
+				</tr>
+				<tr class="odd row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">Mi, 16.07.25 |&nbsp;</span>18:30</td>
+					<td colspan="3" class="column-team">
+						<a>Vereinsturnier</a>
+					</td>
+					<td colspan="2">
+						<a>TU | 970155001</a>
+					</td>
+				</tr>
+				<tr class="odd">
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/fv-heiligenstein-ii-fv-1920-53-heiligenstein-suedwest/-/saison/2526/team-id/011MICE024000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="FV Heiligenstein II" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBC800000NVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								FV Heiligenstein II
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-fv-heiligenstein-ii/-/spiel/02TNBANJ70000000VS5489BTVV0LE4BT"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE699;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE66C;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-fv-heiligenstein-ii/-/spiel/02TNBANJ70000000VS5489BTVV0LE4BT"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="odd row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Rasenplatz, Hanhofen Rasen 1, Am Vereinsgelände 2, 67374 Hanhofen
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Donnerstag, 17.07.2025 - 19:45 Uhr | Vereinsturnier</td>
+				</tr>
+				<tr class="row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">Do, 17.07.25 |&nbsp;</span>19:45</td>
+					<td colspan="3" class="column-team">
+						<a>Vereinsturnier</a>
+					</td>
+					<td colspan="2">
+						<a>TU | 970114002</a>
+					</td>
+				</tr>
+				<tr>
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/asv-schwegenheim-asv-29-49-schwegenheim-suedwest/-/saison/2526/team-id/011MIBNJR8000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="ASV Schwegenheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBDG00006HVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								ASV Schwegenheim
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/asv-schwegenheim-sv-gommersheim/-/spiel/02TQPFCLRS000000VS5489BUVVJ8R9DS"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE6B2;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE6A2;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/asv-schwegenheim-sv-gommersheim/-/spiel/02TQPFCLRS000000VS5489BUVVJ8R9DS"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Samstag, 19.07.2025 - 19:00 Uhr | Vereinsturnier</td>
+				</tr>
+				<tr class="odd row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">Sa, 19.07.25 |&nbsp;</span>19:00</td>
+					<td colspan="3" class="column-team">
+						<a>Vereinsturnier</a>
+					</td>
+					<td colspan="2">
+						<a>TU | 970114004</a>
+					</td>
+				</tr>
+				<tr class="odd">
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/sv-altdorf-boebingen-sv-altdorf-boebingen-ev-suedwest/-/saison/2526/team-id/011MIBO2A4000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Altdorf-Böbingen" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNB9O000000VV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Altdorf-Böbingen
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/sv-altdorf-boebingen-sv-gommersheim/-/spiel/02TNBENCDC000000VS5489BTVV0LE4BT"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE6AD;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE6A6;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/sv-altdorf-boebingen-sv-gommersheim/-/spiel/02TNBENCDC000000VS5489BTVV0LE4BT"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="odd row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Rasenplatz, Hanhofen Rasen 1, Am Vereinsgelände 2, 67374 Hanhofen
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Sonntag, 20.07.2025 - 17:00 Uhr | Kreisfreundschaftsspiele</td>
+				</tr>
+				<tr class="row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">So, 20.07.25 |&nbsp;</span>17:00</td>
+					<td colspan="3" class="column-team">
+						<a>Kreisfreundschaftsspiele</a>
+					</td>
+					<td colspan="2">
+						<a>FS | 480014076</a>
+					</td>
+				</tr>
+				<tr>
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/tsv-venningen-fischlingen-tsv-venningen--fischlingen-suedwest/-/saison/2526/team-id/011MIC3CO4000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="TSV Venningen-Fischlingen" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBDG000080VV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								TSV Venningen-Fischlingen
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-tsv-venningen-fischlingen/-/spiel/02TIH2HVSK000000VS5489BUVVSMDEIN"><span class="info-text">Absetzung</span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-tsv-venningen-fischlingen/-/spiel/02TIH2HVSK000000VS5489BUVVSMDEIN"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Montag, 21.07.2025 - 18:30 Uhr | Südwestdeutscher-Pokal</td>
+				</tr>
+				<tr class="odd row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">Mo, 21.07.25 |&nbsp;</span>18:30</td>
+					<td colspan="3" class="column-team">
+						<a>Südwestdeutscher-Pokal</a>
+					</td>
+					<td colspan="2">
+						<a>PO | 450003037</a>
+					</td>
+				</tr>
+				<tr class="odd">
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/tsg-1849-deidesheim-tsg-1849-deidesheim-suedwest/-/saison/2526/team-id/011MIE1KPS000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="TSG 1849 Deidesheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB0000022VV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								TSG 1849 Deidesheim
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-tsg-1849-deidesheim/-/spiel/02TJFTCJSO000000VS5489BUVVSMDEIN"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE69E;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE6A5;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-tsg-1849-deidesheim/-/spiel/02TJFTCJSO000000VS5489BUVVSMDEIN"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="odd row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Rasenplatz, Gommersheim Rasen 1, Gartenstr., 67377 Gommersheim
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Sonntag, 03.08.2025 - 15:00 Uhr | A-Klasse</td>
+				</tr>
+				<tr class="row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">So, 03.08.25 |&nbsp;</span>15:00</td>
+					<td colspan="3" class="column-team">
+						<a>A-Klasse</a>
+					</td>
+					<td colspan="2">
+						<a>ME | 420325004</a>
+					</td>
+				</tr>
+				<tr>
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/fsv-schifferstadt-ii-fsv-1913-23-schifferstadt-suedwest/-/saison/2526/team-id/011MIENG7G000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="FSV Schifferstadt II" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBDG00005VVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								FSV Schifferstadt II
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-fsv-schifferstadt-ii/-/spiel/02TL1JOMA8000000VS5489BTVV03720K"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE692;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE6BB;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-fsv-schifferstadt-ii/-/spiel/02TL1JOMA8000000VS5489BTVV03720K"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Rasenplatz, Gommersheim Rasen 1, Gartenstr., 67377 Gommersheim
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Sonntag, 10.08.2025 - 14:45 Uhr | A-Klasse</td>
+				</tr>
+				<tr class="odd row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">So, 10.08.25 |&nbsp;</span>14:45</td>
+					<td colspan="3" class="column-team">
+						<a>A-Klasse</a>
+					</td>
+					<td colspan="2">
+						<a>ME | 420325011</a>
+					</td>
+				</tr>
+				<tr class="odd">
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/sv-1930-rot-weiss-seebach-sv-1930-rot-weiss-seebach-suedwest/-/saison/2526/team-id/011MICTNRC000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV 1930 Rot-Weiss Seebach" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBDG00004JVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV 1930 Rot-Weiss Seebach
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/sv-1930-rot-weiss-seebach-sv-gommersheim/-/spiel/02TL1JOLQ4000000VS5489BTVV03720K"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE65A;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE66D;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/sv-1930-rot-weiss-seebach-sv-gommersheim/-/spiel/02TL1JOLQ4000000VS5489BTVV03720K"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="odd row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Kunstrasenplatz, Seebach Kunstrasen, Im Meisterwasental, 67098 Bad Dürkheim
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Mittwoch, 13.08.2025 - 19:30 Uhr | Kreispokal</td>
+				</tr>
+				<tr class="row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">Mi, 13.08.25 |&nbsp;</span>19:30</td>
+					<td colspan="3" class="column-team">
+						<a>Kreispokal</a>
+					</td>
+					<td colspan="2">
+						<a>PO | 450009026</a>
+					</td>
+				</tr>
+				<tr>
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/asv-harthausen-asv-1946-harthausen-suedwest/-/saison/2526/team-id/011MICNPPK000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="ASV Harthausen" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBC8000007VV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								ASV Harthausen
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-asv-harthausen/-/spiel/02U1BB9G6S000000VS5489BTVVM6UQRM"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE667;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE6A5;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-asv-harthausen/-/spiel/02U1BB9G6S000000VS5489BTVVM6UQRM"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Rasenplatz, Gommersheim Rasen 1, Gartenstr., 67377 Gommersheim
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Sonntag, 17.08.2025 - 15:00 Uhr | A-Klasse</td>
+				</tr>
+				<tr class="odd row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">So, 17.08.25 |&nbsp;</span>15:00</td>
+					<td colspan="3" class="column-team">
+						<a>A-Klasse</a>
+					</td>
+					<td colspan="2">
+						<a>ME | 420325020</a>
+					</td>
+				</tr>
+				<tr class="odd">
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/tus-niederkirchen-tus-1900-niederkirchen-suedwest/-/saison/2526/team-id/011MIB6F64000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="TuS Niederkirchen" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBDG000003VV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								TuS Niederkirchen
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-tus-niederkirchen/-/spiel/02TL1JOLC8000000VS5489BTVV03720K"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE667;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE677;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-tus-niederkirchen/-/spiel/02TL1JOLC8000000VS5489BTVV03720K"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="odd row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Rasenplatz, Gommersheim Rasen 1, Gartenstr., 67377 Gommersheim
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Freitag, 22.08.2025 - 19:30 Uhr | A-Klasse</td>
+				</tr>
+				<tr class="row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">Fr, 22.08.25 |&nbsp;</span>19:30</td>
+					<td colspan="3" class="column-team">
+						<a>A-Klasse</a>
+					</td>
+					<td colspan="2">
+						<a>ME | 420325025</a>
+					</td>
+				</tr>
+				<tr>
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/tus-1920-maikammer-tus-1920-maikammer-suedwest/-/saison/2526/team-id/011MIF6IP4000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="TuS 1920 Maikammer" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBC800007OVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								TuS 1920 Maikammer
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/tus-1920-maikammer-sv-gommersheim/-/spiel/02TL1JOKQ8000000VS5489BTVV03720K"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE696;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE650;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/tus-1920-maikammer-sv-gommersheim/-/spiel/02TL1JOKQ8000000VS5489BTVV03720K"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Kunstrasenplatz, iVM-Arena Maikammer, Wiesenstraße 13, 67487 Maikammer
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Sonntag, 24.08.2025 - 15:00 Uhr | A-Klasse</td>
+				</tr>
+				<tr class="odd row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">So, 24.08.25 |&nbsp;</span>15:00</td>
+					<td colspan="3" class="column-team">
+						<a>A-Klasse</a>
+					</td>
+					<td colspan="2">
+						<a>ME | 420325025</a>
+					</td>
+				</tr>
+				<tr class="odd">
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/tus-1920-maikammer-tus-1920-maikammer-suedwest/-/saison/2526/team-id/011MIF6IP4000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="TuS 1920 Maikammer" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBC800007OVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								TuS 1920 Maikammer
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/tus-1920-maikammer-sv-gommersheim/-/spiel/02TL1JOKQ8000000VS5489BTVV03720K"><span class="info-text">22.08.2025 19:30</span></a>
+					</td>
+					<td class="column-detail"></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Sonntag, 31.08.2025 - 15:30 Uhr | A-Klasse</td>
+				</tr>
+				<tr class="row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">So, 31.08.25 |&nbsp;</span>15:30</td>
+					<td colspan="3" class="column-team">
+						<a>A-Klasse</a>
+					</td>
+					<td colspan="2">
+						<a>ME | 420325036</a>
+					</td>
+				</tr>
+				<tr>
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/fv-heiligenstein-fv-1920-53-heiligenstein-suedwest/-/saison/2526/team-id/011MIF6HMO000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="FV  Heiligenstein" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBC800000NVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								FV  Heiligenstein
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-fv-heiligenstein/-/spiel/02TL1JOKHO000000VS5489BTVV03720K"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE6B5;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE6A6;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-fv-heiligenstein/-/spiel/02TL1JOKHO000000VS5489BTVV03720K"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Rasenplatz, Gommersheim Rasen 1, Gartenstr., 67377 Gommersheim
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Sonntag, 07.09.2025 - 15:30 Uhr | A-Klasse</td>
+				</tr>
+				<tr class="odd row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">So, 07.09.25 |&nbsp;</span>15:30</td>
+					<td colspan="3" class="column-team">
+						<a>A-Klasse</a>
+					</td>
+					<td colspan="2">
+						<a>ME | 420325047</a>
+					</td>
+				</tr>
+				<tr class="odd">
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/asv-harthausen-asv-1946-harthausen-suedwest/-/saison/2526/team-id/011MICNPPK000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="ASV Harthausen" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBC8000007VV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								ASV Harthausen
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/asv-harthausen-sv-gommersheim/-/spiel/02TL1JOKA8000000VS5489BTVV03720K"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE6AB;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE6BB;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/asv-harthausen-sv-gommersheim/-/spiel/02TL1JOKA8000000VS5489BTVV03720K"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="odd row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Rasenplatz, Harthausen Rasen, Heilsbruckweg 3, 67376 Harthausen
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Sonntag, 14.09.2025 - 15:00 Uhr | A-Klasse</td>
+				</tr>
+				<tr class="row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">So, 14.09.25 |&nbsp;</span>15:00</td>
+					<td colspan="3" class="column-team">
+						<a>A-Klasse</a>
+					</td>
+					<td colspan="2">
+						<a>ME | 420325052</a>
+					</td>
+				</tr>
+				<tr>
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/fv-berghausen-fv-1920-1946-berghausen-suedwest/-/saison/2526/team-id/011MI99IT0000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="FV Berghausen" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNB9O00001FVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								FV Berghausen
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-fv-berghausen/-/spiel/02TL1JOJQK000000VS5489BTVV03720K"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE659;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE693;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-fv-berghausen/-/spiel/02TL1JOJQK000000VS5489BTVV03720K"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Rasenplatz, Gommersheim Rasen 1, Gartenstr., 67377 Gommersheim
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Sonntag, 21.09.2025 -  Uhr | A-Klasse</td>
+				</tr>
+				<tr class="odd row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">So, 21.09.25 |&nbsp;</span></td>
+					<td colspan="3" class="column-team">
+						<a>A-Klasse</a>
+					</td>
+					<td colspan="2">
+						<a>ME | 420325061</a>
+					</td>
+				</tr>
+				<tr class="odd">
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border"><span class="info-text">spielfrei</span></td>
+					<td class="column-score"></td>
+					<td class="column-detail"></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Mittwoch, 24.09.2025 - 19:30 Uhr | A-Klasse</td>
+				</tr>
+				<tr class="row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">Mi, 24.09.25 |&nbsp;</span>19:30</td>
+					<td colspan="3" class="column-team">
+						<a>A-Klasse</a>
+					</td>
+					<td colspan="2">
+						<a>ME | 420325065</a>
+					</td>
+				</tr>
+				<tr>
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/vfb-hassloch-vfb-1951-hassloch-suedwest/-/saison/2526/team-id/011MIFDM7C000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="VfB Hassloch" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBC800000CVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								VfB Hassloch
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/vfb-hassloch-sv-gommersheim/-/spiel/02TL1JOJ1C000000VS5489BTVV03720K"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE675;&#xE659;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE674;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/vfb-hassloch-sv-gommersheim/-/spiel/02TL1JOJ1C000000VS5489BTVV03720K"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Kunstrasenplatz, Haßloch  VFB Kunstrasenplatz, August-Schön-Weg 8, 67454 Haßloch
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Sonntag, 05.10.2025 - 15:00 Uhr | A-Klasse</td>
+				</tr>
+				<tr class="odd row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">So, 05.10.25 |&nbsp;</span>15:00</td>
+					<td colspan="3" class="column-team">
+						<a>A-Klasse</a>
+					</td>
+					<td colspan="2">
+						<a>ME | 420325076</a>
+					</td>
+				</tr>
+				<tr class="odd">
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/fv-dudenhofen-iii-fv-1920-dudenhofen-suedwest/-/saison/2526/team-id/01SEAFIF5S000000VS548984VVB63HJG" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="FV Dudenhofen III" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000002PVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								FV Dudenhofen III
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-fv-dudenhofen-iii/-/spiel/02TL1JOIR8000000VS5489BTVV03720K"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE693;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE6BB;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-fv-dudenhofen-iii/-/spiel/02TL1JOIR8000000VS5489BTVV03720K"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="odd row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Rasenplatz, Gommersheim Rasen 1, Gartenstr., 67377 Gommersheim
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Sonntag, 12.10.2025 - 15:00 Uhr | A-Klasse</td>
+				</tr>
+				<tr class="row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">So, 12.10.25 |&nbsp;</span>15:00</td>
+					<td colspan="3" class="column-team">
+						<a>A-Klasse</a>
+					</td>
+					<td colspan="2">
+						<a>ME | 420325082</a>
+					</td>
+				</tr>
+				<tr>
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/sv-altdorf-boebingen-sv-altdorf-boebingen-ev-suedwest/-/saison/2526/team-id/011MIBO2A4000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Altdorf-Böbingen" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNB9O000000VV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Altdorf-Böbingen
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/sv-altdorf-boebingen-sv-gommersheim/-/spiel/02TL1JOIFC000000VS5489BTVV03720K"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE687;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE69E;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/sv-altdorf-boebingen-sv-gommersheim/-/spiel/02TL1JOIFC000000VS5489BTVV03720K"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Rasenplatz, Altdorf-Böbingen Rasenplatz, Schulstraße , 67482 Altdorf
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Sonntag, 19.10.2025 - 15:00 Uhr | A-Klasse</td>
+				</tr>
+				<tr class="odd row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">So, 19.10.25 |&nbsp;</span>15:00</td>
+					<td colspan="3" class="column-team">
+						<a>A-Klasse</a>
+					</td>
+					<td colspan="2">
+						<a>ME | 420325092</a>
+					</td>
+				</tr>
+				<tr class="odd">
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/suedhaardter-sv-suedhaardter-sv-23-suedwest/-/saison/2526/team-id/02PR5I8JIS000000VS5489B2VSE05932" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="Südhaardter SV" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBDG00003OVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								Südhaardter SV
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-suedhaardter-sv/-/spiel/02TL1JOI8S000000VS5489BTVV03720K"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE650;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE658;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-suedhaardter-sv/-/spiel/02TL1JOI8S000000VS5489BTVV03720K"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="odd row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Rasenplatz, Gommersheim Rasen 1, Gartenstr., 67377 Gommersheim
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Sonntag, 26.10.2025 - 15:00 Uhr | A-Klasse</td>
+				</tr>
+				<tr class="row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">So, 26.10.25 |&nbsp;</span>15:00</td>
+					<td colspan="3" class="column-team">
+						<a>A-Klasse</a>
+					</td>
+					<td colspan="2">
+						<a>ME | 420325103</a>
+					</td>
+				</tr>
+				<tr>
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/sg-limburgerhof-sg-1919-limburgerhof-suedwest/-/saison/2526/team-id/011MICE02S000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SG Limburgerhof" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBC8000066VV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SG Limburgerhof
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/sg-limburgerhof-sv-gommersheim/-/spiel/02TL1JOI1C000000VS5489BTVV03720K"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE6B1;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE667;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/sg-limburgerhof-sv-gommersheim/-/spiel/02TL1JOI1C000000VS5489BTVV03720K"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Rasenplatz, Limburgerhof Rasen, Hermann-Löns-Weg 2c, 67117 Limburgerhof
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Sonntag, 02.11.2025 - 15:00 Uhr | A-Klasse</td>
+				</tr>
+				<tr class="odd row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">So, 02.11.25 |&nbsp;</span>15:00</td>
+					<td colspan="3" class="column-team">
+						<a>A-Klasse</a>
+					</td>
+					<td colspan="2">
+						<a>ME | 420325108</a>
+					</td>
+				</tr>
+				<tr class="odd">
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/fg-08-mutterstadt-ii-fg-08-mutterstadt-suedwest/-/saison/2526/team-id/011MIBHU8G000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="FG 08 Mutterstadt II" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBC800009UVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								FG 08 Mutterstadt II
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-fg-08-mutterstadt-ii/-/spiel/02TL1JOHM0000000VS5489BTVV03720K"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE6B5;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE694;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-fg-08-mutterstadt-ii/-/spiel/02TL1JOHM0000000VS5489BTVV03720K"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="odd row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Rasenplatz, Gommersheim Rasen 1, Gartenstr., 67377 Gommersheim
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Sonntag, 09.11.2025 - 13:30 Uhr | A-Klasse</td>
+				</tr>
+				<tr class="row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">So, 09.11.25 |&nbsp;</span>13:30</td>
+					<td colspan="3" class="column-team">
+						<a>A-Klasse</a>
+					</td>
+					<td colspan="2">
+						<a>ME | 420325117</a>
+					</td>
+				</tr>
+				<tr>
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/fc-speyer-09-ii-fc-speyer-09-ev-suedwest/-/saison/2526/team-id/02IG2S2HRO000000VS5489B1VUG7QVAU" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="FC Speyer 09 II" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBDG000058VV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								FC Speyer 09 II
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/fc-speyer-09-ii-sv-gommersheim/-/spiel/02TL1JOHFC000000VS5489BTVV03720K"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE6A3;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE675;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/fc-speyer-09-ii-sv-gommersheim/-/spiel/02TL1JOHFC000000VS5489BTVV03720K"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Kunstrasenplatz, soNachhaltig Sportpark Kunstrasen Platz 3, Raiffeisenstraße 11, 67346 Speyer
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Sonntag, 16.11.2025 - 15:00 Uhr | A-Klasse</td>
+				</tr>
+				<tr class="odd row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">So, 16.11.25 |&nbsp;</span>15:00</td>
+					<td colspan="3" class="column-team">
+						<a>A-Klasse</a>
+					</td>
+					<td colspan="2">
+						<a>ME | 420325124</a>
+					</td>
+				</tr>
+				<tr class="odd">
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/fsv-schifferstadt-ii-fsv-1913-23-schifferstadt-suedwest/-/saison/2526/team-id/011MIENG7G000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="FSV Schifferstadt II" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBDG00005VVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								FSV Schifferstadt II
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/fsv-schifferstadt-ii-sv-gommersheim/-/spiel/02TL1JOUR4000000VS5489BTVV03720K"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE6AF;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE66C;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/fsv-schifferstadt-ii-sv-gommersheim/-/spiel/02TL1JOUR4000000VS5489BTVV03720K"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="odd row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Rasenplatz, Schifferstadt FSV Rasen 1, Dudenhofener Str. 8, 67105 Schifferstadt
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Sonntag, 23.11.2025 - 15:00 Uhr | A-Klasse</td>
+				</tr>
+				<tr class="row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">So, 23.11.25 |&nbsp;</span>15:00</td>
+					<td colspan="3" class="column-team">
+						<a>A-Klasse</a>
+					</td>
+					<td colspan="2">
+						<a>ME | 420325131</a>
+					</td>
+				</tr>
+				<tr>
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/sv-1930-rot-weiss-seebach-sv-1930-rot-weiss-seebach-suedwest/-/saison/2526/team-id/011MICTNRC000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV 1930 Rot-Weiss Seebach" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBDG00004JVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV 1930 Rot-Weiss Seebach
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-sv-1930-rot-weiss-seebach/-/spiel/02TL1JOU38000000VS5489BTVV03720K"><span class="info-text">10.03.2026 19:30</span></a>
+					</td>
+					<td class="column-detail"></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Sonntag, 30.11.2025 - 15:30 Uhr | A-Klasse</td>
+				</tr>
+				<tr class="odd row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">So, 30.11.25 |&nbsp;</span>15:30</td>
+					<td colspan="3" class="column-team">
+						<a>A-Klasse</a>
+					</td>
+					<td colspan="2">
+						<a>ME | 420325140</a>
+					</td>
+				</tr>
+				<tr class="odd">
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/tus-niederkirchen-tus-1900-niederkirchen-suedwest/-/saison/2526/team-id/011MIB6F64000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="TuS Niederkirchen" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBDG000003VV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								TuS Niederkirchen
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/tus-niederkirchen-sv-gommersheim/-/spiel/02TL1JOTF4000000VS5489BTVV03720K"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE693;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE690;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/tus-niederkirchen-sv-gommersheim/-/spiel/02TL1JOTF4000000VS5489BTVV03720K"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="odd row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Rasenplatz, Niederkirchen Rasenplatz I Stadion, Am Sportgelände , 67150 Niederkirchen
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Sonntag, 18.01.2026 - 14:00 Uhr | Kreisfreundschaftsspiele</td>
+				</tr>
+				<tr class="row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">So, 18.01.26 |&nbsp;</span>14:00</td>
+					<td colspan="3" class="column-team">
+						<a>Kreisfreundschaftsspiele</a>
+					</td>
+					<td colspan="2">
+						<a>FS | 480011181</a>
+					</td>
+				</tr>
+				<tr>
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/fc-phoenix-bellheim-ii-fc-phoenix-21-bellheim-suedwest/-/saison/2526/team-id/011MIAUQK8000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="FC Phönix Bellheim II" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNB9O00001CVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								FC Phönix Bellheim II
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/fc-phoenix-bellheim-ii-sv-gommersheim/-/spiel/02V5CJC4QC000000VS5489BTVTPSMQD8"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE656;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE6AF;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/fc-phoenix-bellheim-ii-sv-gommersheim/-/spiel/02V5CJC4QC000000VS5489BTVTPSMQD8"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Kunstrasenplatz, Bellheim Kunstrasenplatz, Zeiskamer Str., 76756 Bellheim
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Sonntag, 25.01.2026 - 15:00 Uhr | Kreisfreundschaftsspiele</td>
+				</tr>
+				<tr class="odd row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">So, 25.01.26 |&nbsp;</span>15:00</td>
+					<td colspan="3" class="column-team">
+						<a>Kreisfreundschaftsspiele</a>
+					</td>
+					<td colspan="2">
+						<a>FS | 480013255</a>
+					</td>
+				</tr>
+				<tr class="odd">
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/fc-arminia-lu%27hafen-ii-fc-arminia-03-ludwigshafen-suedwest/-/saison/2526/team-id/011MICEF70000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="FC Arminia Lu'hafen II" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBDG00003CVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								FC Arminia Lu&#039;hafen II
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/fc-arminia-lu%27hafen-ii-sv-gommersheim/-/spiel/02VCDHM12O000000VS5489BUVVS4GHTL"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE69A;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE66D;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/fc-arminia-lu%27hafen-ii-sv-gommersheim/-/spiel/02VCDHM12O000000VS5489BUVVS4GHTL"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="odd row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Kunstrasenplatz, Bezirkssportanlage Rheingönheim Kunstrasen 1, Hoher Weg 88, 67065 Ludwigshafen am Rhein
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Samstag, 31.01.2026 - 17:00 Uhr | Kreisfreundschaftsspiele</td>
+				</tr>
+				<tr class="row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">Sa, 31.01.26 |&nbsp;</span>17:00</td>
+					<td colspan="3" class="column-team">
+						<a>Kreisfreundschaftsspiele</a>
+					</td>
+					<td colspan="2">
+						<a>FS | 480014210</a>
+					</td>
+				</tr>
+				<tr>
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/djk-sv-phoenix-schifferstadt-ii-djk-sv-phoenix-schifferstadt-suedwest/-/saison/2526/team-id/011MIBT6D4000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="DJK-SV Phönix Schifferstadt II" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBDG000060VV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								DJK-SV Phönix Schifferstadt II
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/djk-sv-phoenix-schifferstadt-ii-sv-gommersheim/-/spiel/02V7KFI5UK000000VS5489BUVVB0UT5I"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE69E;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE687;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/djk-sv-phoenix-schifferstadt-ii-sv-gommersheim/-/spiel/02V7KFI5UK000000VS5489BUVVB0UT5I"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Kunstrasenplatz, Schifferstadt Phönix Kunstr., Speyerer Str. 147, 67105 Schifferstadt
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Sonntag, 08.02.2026 - 15:00 Uhr | Kreisfreundschaftsspiele</td>
+				</tr>
+				<tr class="odd row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">So, 08.02.26 |&nbsp;</span>15:00</td>
+					<td colspan="3" class="column-team">
+						<a>Kreisfreundschaftsspiele</a>
+					</td>
+					<td colspan="2">
+						<a>FS | 480014207</a>
+					</td>
+				</tr>
+				<tr class="odd">
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/sg-neidenfels-lambrecht-tsg-eintr09-neidenfels-suedwest/-/saison/2526/team-id/011MIF6GGS000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SG Neidenfels/Lambrecht" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBC80000B0VV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SG Neidenfels/&#8203;Lambrecht
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/sg-neidenfels-lambrecht-sv-gommersheim/-/spiel/02V7KEV0QK000000VS5489BUVVB0UT5I"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE6B8;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE6B6;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/sg-neidenfels-lambrecht-sv-gommersheim/-/spiel/02V7KEV0QK000000VS5489BUVVB0UT5I"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="odd row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Kunstrasenplatz, Neidenfels Kunstrasen, Zwerlenbachstraße 57, 67468 Neidenfels
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Mittwoch, 11.02.2026 - 19:30 Uhr | Kreisfreundschaftsspiele</td>
+				</tr>
+				<tr class="row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">Mi, 11.02.26 |&nbsp;</span>19:30</td>
+					<td colspan="3" class="column-team">
+						<a>Kreisfreundschaftsspiele</a>
+					</td>
+					<td colspan="2">
+						<a>FS | 480011160</a>
+					</td>
+				</tr>
+				<tr>
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/fsv-freimersheim-freimersheimer-spvgg1961-suedwest/-/saison/2526/team-id/011MIEJUJG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="FSV Freimersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000005DVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								FSV Freimersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/fsv-freimersheim-sv-gommersheim/-/spiel/02UPRIMGQ0000000VS5489BUVTEK9G46"><span class="info-text">Absetzung</span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/fsv-freimersheim-sv-gommersheim/-/spiel/02UPRIMGQ0000000VS5489BUVTEK9G46"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Mittwoch, 11.02.2026 - 19:30 Uhr | Kreisfreundschaftsspiele</td>
+				</tr>
+				<tr class="odd row-competition hidden-small">
+					<td class="column-date">19:30</td>
+					<td colspan="3" class="column-team">
+						<a>Kreisfreundschaftsspiele</a>
+					</td>
+					<td colspan="2">
+						<a>FS | 480014277</a>
+					</td>
+				</tr>
+				<tr class="odd">
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/fc-lustadt-1-fc-1975-lustadt-suedwest/-/saison/2526/team-id/011MIE1O9C000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="FC Lustadt" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBC800006UVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								FC Lustadt
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-fc-lustadt/-/spiel/02VS51OVPC000000VS5489BUVUB1P7A6"><span class="info-text">Absetzung</span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-fc-lustadt/-/spiel/02VS51OVPC000000VS5489BUVUB1P7A6"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Sonntag, 22.02.2026 - 13:00 Uhr | Kreisfreundschaftsspiele</td>
+				</tr>
+				<tr class="row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">So, 22.02.26 |&nbsp;</span>13:00</td>
+					<td colspan="3" class="column-team">
+						<a>Kreisfreundschaftsspiele</a>
+					</td>
+					<td colspan="2">
+						<a>FS | 480014212</a>
+					</td>
+				</tr>
+				<tr>
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/1-fc-23-hambach-1-fc-23-hambach-suedwest/-/saison/2526/team-id/011MI9J49K000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="1. FC 23 Hambach" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBC8000001VV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								1. FC 23 Hambach
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/1-fc-23-hambach-sv-gommersheim/-/spiel/02V7MN7JP4000000VS5489BTVVBKR40A"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE6B1;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE659;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/1-fc-23-hambach-sv-gommersheim/-/spiel/02V7MN7JP4000000VS5489BTVVBKR40A"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Kunstrasenplatz, Hambach Kunstrasenplatz, Diedesfelder Weg 89, 67434 Neustadt an der Weinstraße
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Samstag, 28.02.2026 - 17:30 Uhr | A-Klasse</td>
+				</tr>
+				<tr class="odd row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">Sa, 28.02.26 |&nbsp;</span>17:30</td>
+					<td colspan="3" class="column-team">
+						<a>A-Klasse</a>
+					</td>
+					<td colspan="2">
+						<a>ME | 420325145</a>
+					</td>
+				</tr>
+				<tr class="odd">
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/tus-1920-maikammer-tus-1920-maikammer-suedwest/-/saison/2526/team-id/011MIF6IP4000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="TuS 1920 Maikammer" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBC800007OVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								TuS 1920 Maikammer
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-tus-1920-maikammer/-/spiel/02TL1JOSIO000000VS5489BTVV03720K"><span class="score-special"><span data-obfuscation="x4ptqbc0">&#xE650;</span><span>:</span><span data-obfuscation="x4ptqbc0">&#xE666;</span><span>&nbsp;U&nbsp;</span><span data-obfuscation="x4ptqbc0">&#xE666;</span><span>:</span><span data-obfuscation="x4ptqbc0">&#xE6A3;</span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-tus-1920-maikammer/-/spiel/02TL1JOSIO000000VS5489BTVV03720K"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="odd row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Rasenplatz, Gommersheim Rasen 1, Gartenstr., 67377 Gommersheim
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Sonntag, 01.03.2026 - 15:00 Uhr | A-Klasse</td>
+				</tr>
+				<tr class="row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">So, 01.03.26 |&nbsp;</span>15:00</td>
+					<td colspan="3" class="column-team">
+						<a>A-Klasse</a>
+					</td>
+					<td colspan="2">
+						<a>ME | 420325145</a>
+					</td>
+				</tr>
+				<tr>
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/tus-1920-maikammer-tus-1920-maikammer-suedwest/-/saison/2526/team-id/011MIF6IP4000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="TuS 1920 Maikammer" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBC800007OVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								TuS 1920 Maikammer
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-tus-1920-maikammer/-/spiel/02TL1JOSIO000000VS5489BTVV03720K"><span class="info-text">28.02.2026 17:30</span></a>
+					</td>
+					<td class="column-detail"></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Sonntag, 08.03.2026 - 15:00 Uhr | A-Klasse</td>
+				</tr>
+				<tr class="odd row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">So, 08.03.26 |&nbsp;</span>15:00</td>
+					<td colspan="3" class="column-team">
+						<a>A-Klasse</a>
+					</td>
+					<td colspan="2">
+						<a>ME | 420325156</a>
+					</td>
+				</tr>
+				<tr class="odd">
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/fv-heiligenstein-fv-1920-53-heiligenstein-suedwest/-/saison/2526/team-id/011MIF6HMO000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="FV  Heiligenstein" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBC800000NVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								FV  Heiligenstein
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/fv-heiligenstein-sv-gommersheim/-/spiel/02TL1JOS6C000000VS5489BTVV03720K"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE696;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE65A;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/fv-heiligenstein-sv-gommersheim/-/spiel/02TL1JOS6C000000VS5489BTVV03720K"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="odd row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Rasenplatz, Heiligenstein Rasen 1, In den Rauhweiden 50, 67354 Römerberg
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Dienstag, 10.03.2026 - 19:30 Uhr | A-Klasse</td>
+				</tr>
+				<tr class="row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">Di, 10.03.26 |&nbsp;</span>19:30</td>
+					<td colspan="3" class="column-team">
+						<a>A-Klasse</a>
+					</td>
+					<td colspan="2">
+						<a>ME | 420325131</a>
+					</td>
+				</tr>
+				<tr>
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/sv-1930-rot-weiss-seebach-sv-1930-rot-weiss-seebach-suedwest/-/saison/2526/team-id/011MICTNRC000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV 1930 Rot-Weiss Seebach" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBDG00004JVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV 1930 Rot-Weiss Seebach
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-sv-1930-rot-weiss-seebach/-/spiel/02TL1JOU38000000VS5489BTVV03720K"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE6A3;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE674;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-sv-1930-rot-weiss-seebach/-/spiel/02TL1JOU38000000VS5489BTVV03720K"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Rasenplatz, Gommersheim Rasen 2, Gartenstr., 67377 Gommersheim
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Sonntag, 15.03.2026 - 15:00 Uhr | A-Klasse</td>
+				</tr>
+				<tr class="odd row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">So, 15.03.26 |&nbsp;</span>15:00</td>
+					<td colspan="3" class="column-team">
+						<a>A-Klasse</a>
+					</td>
+					<td colspan="2">
+						<a>ME | 420325167</a>
+					</td>
+				</tr>
+				<tr class="odd">
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/asv-harthausen-asv-1946-harthausen-suedwest/-/saison/2526/team-id/011MICNPPK000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="ASV Harthausen" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBC8000007VV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								ASV Harthausen
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-asv-harthausen/-/spiel/02TL1JORQ0000000VS5489BTVV03720K"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE65A;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE683;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-asv-harthausen/-/spiel/02TL1JORQ0000000VS5489BTVV03720K"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="odd row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Rasenplatz, Gommersheim Rasen 1, Gartenstr., 67377 Gommersheim
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Sonntag, 22.03.2026 - 15:00 Uhr | A-Klasse</td>
+				</tr>
+				<tr class="row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">So, 22.03.26 |&nbsp;</span>15:00</td>
+					<td colspan="3" class="column-team">
+						<a>A-Klasse</a>
+					</td>
+					<td colspan="2">
+						<a>ME | 420325172</a>
+					</td>
+				</tr>
+				<tr>
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/fv-berghausen-fv-1920-1946-berghausen-suedwest/-/saison/2526/team-id/011MI99IT0000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="FV Berghausen" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNB9O00001FVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								FV Berghausen
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/fv-berghausen-sv-gommersheim/-/spiel/02TL1JOQVK000000VS5489BTVV03720K"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE654;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE6BB;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/fv-berghausen-sv-gommersheim/-/spiel/02TL1JOQVK000000VS5489BTVV03720K"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Rasenplatz, Berghausen Rasen 1, Große Hohl, 67354 Römerberg
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Sonntag, 29.03.2026 -  Uhr | A-Klasse</td>
+				</tr>
+				<tr class="odd row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">So, 29.03.26 |&nbsp;</span></td>
+					<td colspan="3" class="column-team">
+						<a>A-Klasse</a>
+					</td>
+					<td colspan="2">
+						<a>ME | 420325181</a>
+					</td>
+				</tr>
+				<tr class="odd">
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border"><span class="info-text">spielfrei</span></td>
+					<td class="column-score"></td>
+					<td class="column-detail"></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Sonntag, 12.04.2026 - 15:00 Uhr | A-Klasse</td>
+				</tr>
+				<tr class="row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">So, 12.04.26 |&nbsp;</span>15:00</td>
+					<td colspan="3" class="column-team">
+						<a>A-Klasse</a>
+					</td>
+					<td colspan="2">
+						<a>ME | 420325185</a>
+					</td>
+				</tr>
+				<tr>
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/vfb-hassloch-vfb-1951-hassloch-suedwest/-/saison/2526/team-id/011MIFDM7C000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="VfB Hassloch" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBC800000CVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								VfB Hassloch
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-vfb-hassloch/-/spiel/02TL1JOPK4000000VS5489BTVV03720K"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE665;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE656;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-vfb-hassloch/-/spiel/02TL1JOPK4000000VS5489BTVV03720K"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Rasenplatz, Gommersheim Rasen 1, Gartenstr., 67377 Gommersheim
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Sonntag, 19.04.2026 - 12:30 Uhr | A-Klasse</td>
+				</tr>
+				<tr class="odd row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">So, 19.04.26 |&nbsp;</span>12:30</td>
+					<td colspan="3" class="column-team">
+						<a>A-Klasse</a>
+					</td>
+					<td colspan="2">
+						<a>ME | 420325196</a>
+					</td>
+				</tr>
+				<tr class="odd">
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/fv-dudenhofen-iii-fv-1920-dudenhofen-suedwest/-/saison/2526/team-id/01SEAFIF5S000000VS548984VVB63HJG" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="FV Dudenhofen III" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000002PVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								FV Dudenhofen III
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/fv-dudenhofen-iii-sv-gommersheim/-/spiel/02TL1JOP90000000VS5489BTVV03720K"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE659;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE6B8;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/fv-dudenhofen-iii-sv-gommersheim/-/spiel/02TL1JOP90000000VS5489BTVV03720K"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="odd row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Kunstrasenplatz, Dudenhofen Kunstrasenplatz, Albrecht-Dürer-Str. 14, 67373 Dudenhofen
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Sonntag, 26.04.2026 - 15:00 Uhr | A-Klasse</td>
+				</tr>
+				<tr class="row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">So, 26.04.26 |&nbsp;</span>15:00</td>
+					<td colspan="3" class="column-team">
+						<a>A-Klasse</a>
+					</td>
+					<td colspan="2">
+						<a>ME | 420325202</a>
+					</td>
+				</tr>
+				<tr>
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/sv-altdorf-boebingen-sv-altdorf-boebingen-ev-suedwest/-/saison/2526/team-id/011MIBO2A4000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Altdorf-Böbingen" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNB9O000000VV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Altdorf-Böbingen
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-sv-altdorf-boebingen/-/spiel/02TL1JOOKG000000VS5489BTVV03720K"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE6B1;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE68E;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-sv-altdorf-boebingen/-/spiel/02TL1JOOKG000000VS5489BTVV03720K"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Rasenplatz, Gommersheim Rasen 1, Gartenstr., 67377 Gommersheim
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Sonntag, 03.05.2026 - 15:30 Uhr | A-Klasse</td>
+				</tr>
+				<tr class="odd row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">So, 03.05.26 |&nbsp;</span>15:30</td>
+					<td colspan="3" class="column-team">
+						<a>A-Klasse</a>
+					</td>
+					<td colspan="2">
+						<a>ME | 420325212</a>
+					</td>
+				</tr>
+				<tr class="odd">
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/suedhaardter-sv-suedhaardter-sv-23-suedwest/-/saison/2526/team-id/02PR5I8JIS000000VS5489B2VSE05932" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="Südhaardter SV" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBDG00003OVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								Südhaardter SV
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/suedhaardter-sv-sv-gommersheim/-/spiel/02TL1JOO8O000000VS5489BTVV03720K"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE69C;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE650;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/suedhaardter-sv-sv-gommersheim/-/spiel/02TL1JOO8O000000VS5489BTVV03720K"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="odd row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Rasenplatz, Hainfeld Rasenplatz, Am Hofstück 2, 76835 Hainfeld
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Sonntag, 10.05.2026 - 15:00 Uhr | A-Klasse</td>
+				</tr>
+				<tr class="row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">So, 10.05.26 |&nbsp;</span>15:00</td>
+					<td colspan="3" class="column-team">
+						<a>A-Klasse</a>
+					</td>
+					<td colspan="2">
+						<a>ME | 420325223</a>
+					</td>
+				</tr>
+				<tr>
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/sg-limburgerhof-sg-1919-limburgerhof-suedwest/-/saison/2526/team-id/011MICE02S000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SG Limburgerhof" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBC8000066VV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SG Limburgerhof
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-sg-limburgerhof/-/spiel/02TL1JONUC000000VS5489BTVV03720K"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE658;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE658;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-sg-limburgerhof/-/spiel/02TL1JONUC000000VS5489BTVV03720K"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Rasenplatz, Gommersheim Rasen 1, Gartenstr., 67377 Gommersheim
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Sonntag, 17.05.2026 - 12:00 Uhr | A-Klasse</td>
+				</tr>
+				<tr class="odd row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">So, 17.05.26 |&nbsp;</span>12:00</td>
+					<td colspan="3" class="column-team">
+						<a>A-Klasse</a>
+					</td>
+					<td colspan="2">
+						<a>ME | 420325228</a>
+					</td>
+				</tr>
+				<tr class="odd">
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/fg-08-mutterstadt-ii-fg-08-mutterstadt-suedwest/-/saison/2526/team-id/011MIBHU8G000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="FG 08 Mutterstadt II" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBC800009UVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								FG 08 Mutterstadt II
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/fg-08-mutterstadt-ii-sv-gommersheim/-/spiel/02TL1JON9S000000VS5489BTVV03720K"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE676;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE68E;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/fg-08-mutterstadt-ii-sv-gommersheim/-/spiel/02TL1JON9S000000VS5489BTVV03720K"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="odd row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Kunstrasenplatz, Mutterstadt Kunstrasen, Waldstr. 49, 67112 Mutterstadt
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Freitag, 22.05.2026 - 19:00 Uhr | A-Klasse</td>
+				</tr>
+				<tr class="row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">Fr, 22.05.26 |&nbsp;</span>19:00</td>
+					<td colspan="3" class="column-team">
+						<a>A-Klasse</a>
+					</td>
+					<td colspan="2">
+						<a>ME | 420325237</a>
+					</td>
+				</tr>
+				<tr>
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/fc-speyer-09-ii-fc-speyer-09-ev-suedwest/-/saison/2526/team-id/02IG2S2HRO000000VS5489B1VUG7QVAU" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="FC Speyer 09 II" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBDG000058VV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								FC Speyer 09 II
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-fc-speyer-09-ii/-/spiel/02TL1JOMT4000000VS5489BTVV03720K"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE6AD;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE660;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-fc-speyer-09-ii/-/spiel/02TL1JOMT4000000VS5489BTVV03720K"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Rasenplatz, Gommersheim Rasen 1, Gartenstr., 67377 Gommersheim
+					</td>
+					<td></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Sonntag, 24.05.2026 - 15:00 Uhr | A-Klasse</td>
+				</tr>
+				<tr class="odd row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">So, 24.05.26 |&nbsp;</span>15:00</td>
+					<td colspan="3" class="column-team">
+						<a>A-Klasse</a>
+					</td>
+					<td colspan="2">
+						<a>ME | 420325237</a>
+					</td>
+				</tr>
+				<tr class="odd">
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/fc-speyer-09-ii-fc-speyer-09-ev-suedwest/-/saison/2526/team-id/02IG2S2HRO000000VS5489B1VUG7QVAU" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="FC Speyer 09 II" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBDG000058VV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								FC Speyer 09 II
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-fc-speyer-09-ii/-/spiel/02TL1JOMT4000000VS5489BTVV03720K"><span class="info-text">22.05.2026 19:00</span></a>
+					</td>
+					<td class="column-detail"></td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Donnerstag, 25.06.2026 - 19:30 Uhr | Kreisfreundschaftsspiele</td>
+				</tr>
+				<tr class="row-competition hidden-small">
+					<td class="column-date"><span class="hidden-small inline">Do, 25.06.26 |&nbsp;</span>19:30</td>
+					<td colspan="3" class="column-team">
+						<a>Kreisfreundschaftsspiele</a>
+					</td>
+					<td colspan="2">
+						<a>FS | 480005025</a>
+					</td>
+				</tr>
+				<tr>
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2627/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/fv-1921-hassloch-fv-1921-hassloch-suedwest/-/saison/2627/team-id/011MIBHTJ8000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="FV 1921 Haßloch" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBC800000BVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								FV 1921 Haßloch
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-fv-1921-hassloch/-/spiel/0314LR7I6S000000VS5489BUVSBBVPEU"><span class="info-text">Absetzung</span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-fv-1921-hassloch/-/spiel/0314LR7I6S000000VS5489BUVSBBVPEU"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="row-headline visible-small">
+					<td colspan="6">Donnerstag, 25.06.2026 - 19:30 Uhr | Kreisfreundschaftsspiele</td>
+				</tr>
+				<tr class="odd row-competition hidden-small">
+					<td class="column-date">19:30</td>
+					<td colspan="3" class="column-team">
+						<a>Kreisfreundschaftsspiele</a>
+					</td>
+					<td colspan="2">
+						<a>FS | 480014302</a>
+					</td>
+				</tr>
+				<tr class="odd">
+					<td class="hidden-small"></td>
+					<td class="column-club">
+						<a href="https://www.fussball.de/mannschaft/sv-gommersheim-sv-1945-gommersheim-suedwest/-/saison/2526/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="SV Gommersheim" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBB000006SVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								SV Gommersheim
+							</div>
+						</a>
+					</td>
+					<td class="column-colon">:</td>
+					<td class="column-club no-border">
+						<a href="https://www.fussball.de/mannschaft/fv-1921-hassloch-fv-1921-hassloch-suedwest/-/saison/2526/team-id/011MIBHTJ8000000VTVG0001VTR8C1K7" class="club-wrapper">
+							<div class="club-logo table-image"><span data-alt="FV 1921 Haßloch" data-responsive-image="//www.fussball.de/export.media/-/action/getLogo/format/0/id/00ES8GNBC800000BVV0AG08LVUPGND5I"></span></div>
+							<div class="club-name">
+								FV 1921 Haßloch
+							</div>
+						</a>
+					</td>
+					<td class="column-score">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-fv-1921-hassloch/-/spiel/0315V20LPO000000VS5489BUVSBBVPEU"><span data-obfuscation="x4ptqbc0" class="score-left">&#xE65D;</span><span class="colon">:</span><span data-obfuscation="x4ptqbc0" class="score-right">&#xE65D;<span class="icon-verified"></span></span></a>
+					</td>
+					<td class="column-detail">
+						<a href="https://www.fussball.de/spiel/sv-gommersheim-fv-1921-hassloch/-/spiel/0315V20LPO000000VS5489BUVSBBVPEU"><span class="icon-angle-right hidden-full"></span><span class="visible-full">Zum Spiel<span class="icon-link-arrow"></span></span></a>
+					</td>
+				</tr>
+				<tr class="odd row-venue hidden-small">
+					<td></td>
+					<td colspan="3">
+						Rasenplatz, Gommersheim Rasen 2, Gartenstr., 67377 Gommersheim
+					</td>
+					<td></td>
+				</tr>
+			</tbody>
+		</table>
+		<div data-toggle=".legend > span, .note > span" class="table-meta">
+			<ul class="functions">
+				<li class="legend"><span data-toggle-content=".table-legend">Legende<span class="icon-angle-down"></span></span></li>
+				<li class="print">
+					<a href="https://www.fussball.de/vereinsspielplan.druck/-/datum-bis/2026-06-30/datum-von/2025-07-01/id/00ES8GNBB000006SVV0AG08LVUPGND5I/match-type/-1/max/999/mode/PRINT/show-venues/true/team-id/011MIBO2CG000000VTVG0001VTR8C1K7" target="_blank">Drucken<span class="icon-link-arrow"></span></a>
+				</li>
+			</ul>
+			<div class="table-legend">
+				<h3>Kürzel bei einem Spiel</h3>
+				<div class="row">
+					<div class="wrapper">
+						<div class="column">
+							<div class="item"><span>u</span></div>
+							<div class="description">(U) Sportgerichtsurteil (bestätigt)</div>
+						</div>
+						<div class="column">
+							<div class="item"><span>Annuliert</span></div>
+							<div class="description">Annullierung</div>
+						</div>
+						<div class="column">
+							<div class="item"><span>v</span></div>
+							<div class="description">(V) Verwaltungsentscheid (bestätigt)</div>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="wrapper">
+						<div class="column">
+							<div class="item"><span>Absetzung</span></div>
+							<div class="description">Spielabsetzung</div>
+						</div>
+						<div class="column">
+							<div class="item"><span>w</span></div>
+							<div class="description">(W) Wertung Spielinstanz (bestätigt)</div>
+						</div>
+						<div class="column">
+							<div class="item"><span>Ausfall</span></div>
+							<div class="description">Spielausfall</div>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="wrapper">
+						<div class="column">
+							<div class="item"><span>t</span></div>
+							<div class="description">(T) Testspiel (bestätigt)</div>
+						</div>
+						<div class="column">
+							<div class="item"><span>Abbruch</span></div>
+							<div class="description">Spielabbruch</div>
+						</div>
+						<div class="column">
+							<div class="item"><span>zg.</span></div>
+							<div class="description">Diese Mannschaft wurde zurückgezogen, die Ergebnisse werden aber eingerechnet.</div>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="wrapper">
+						<div class="column">
+							<div class="item"><span>Nichtantritt BEIDE</span></div>
+							<div class="description">nicht angetretene Mannschaften</div>
+						</div>
+						<div class="column">
+							<div class="item"><span>Nichtantritt HEIM</span></div>
+							<div class="description">nicht angetreten HEIM-Mannschaft</div>
+						</div>
+						<div class="column">
+							<div class="item"><span>Nichtantritt GAST</span></div>
+							<div class="description">nicht angetreten GAST-Mannschaft</div>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="wrapper">
+						<div class="column">
+							<div class="item"><span>nV</span></div>
+							<div class="description">nach Verlängerung</div>
+						</div>
+						<div class="column">
+							<div class="item"><span>nE</span></div>
+							<div class="description">nach Elfmeterschießen</div>
+						</div>
+					</div>
+				</div>
+				<h3>Sonstiges</h3>
+				<div class="row">
+					<div class="wrapper">
+						<div class="column">
+							<div class="item"><span>**</span></div>
+							<div class="description">Die Anstoßzeit steht noch nicht fest oder ist nicht bekannt.</div>
+						</div>
+						<div class="column">
+							<div class="item"><span>o.E.</span></div>
+							<div class="description">Keine Ergebnisanzeige, da die Staffel nicht im Leistungsbetrieb spielt.</div>
+						</div>
+						<div class="column">
+							<div class="item"><span>oW</span></div>
+							<div class="description">Mannschaften mit diesem Kennzeichen spielen außer Konkurrenz.</div>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="wrapper">
+						<div class="column">
+							<div class="item"><span class="icon-verified"></span></div>
+							<div class="description">Ergebnis bestätigt</div>
+						</div>
+						<div class="column">
+							<div class="item"><span>Live</span></div>
+							<div class="description">Liveticker</div>
+						</div>
+						<div class="column">
+							<div class="item"><span>SPIELFREI</span></div>
+							<div class="description">An diesem Datum hat die Mannschaft spielfrei.</div>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="wrapper">
+						<div class="column">
+							<div class="item"><span class="icon-article"></span></div>
+							<div class="description">Spielbericht vorhanden</div>
+						</div>
+						<div class="column">
+							<div class="item"><span class="icon-foto"></span></div>
+							<div class="description">Foto oder Video vorhanden</div>
+						</div>
+						<div class="column">
+							<div class="item"><span class="icon-video"></span></div>
+							<div class="description">Livestream oder Highlights vorhanden</div>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="wrapper">
+						<div class="column">
+							<div class="item"><span class="icon-pre-publish"></span></div>
+							<div class="description">vorläufiges Spiel</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

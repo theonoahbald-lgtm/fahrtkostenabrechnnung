@@ -1,0 +1,78 @@
+:root {
+  --farbe: #c8102e;
+  --farbe-dunkel: #9e0b23;
+  --farbe-hell: #fdecef;
+  --fehler: #b45309;
+  --fehler-hell: #fff4d6;
+  --text: #1b1b1b;
+  --grau: #666;
+  --linie: #ddd;
+  --bg: #ffffff;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding-bottom: 150px; }
+.kopf {
+  border-bottom: 4px solid #fff; box-shadow: 0 2px 0 var(--farbe);
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--farbe); color: #fff; padding: 14px 16px calc(14px) 16px;
+  padding-top: max(14px, env(safe-area-inset-top));
+}
+.kopf h1 { margin: 0; font-size: 1.25rem; }
+.kopf .klein { color: #ffe3e8; margin: 2px 0 0; }
+main { max-width: 640px; margin: 0 auto; padding: 12px; }
+h2 { font-size: 1.1rem; margin: 8px 0; }
+.klein { font-size: .85rem; color: var(--grau); }
+.hinweis { font-size: .8rem; color: var(--grau); margin: 4px 0 8px; }
+label { display: block; margin: 10px 0; font-weight: 600; font-size: .95rem; }
+input, select {
+  display: block; width: 100%; margin-top: 4px; padding: 10px; font-size: 1rem;
+  border: 1px solid #bbb; border-radius: 8px; background: #fff; font-weight: 400;
+}
+button {
+  font-size: 1rem; padding: 12px 16px; border-radius: 10px; border: 0;
+  background: var(--farbe); color: #fff; font-weight: 600; cursor: pointer;
+}
+button.zweit { background: #fff; color: var(--farbe); border: 1px solid var(--farbe); }
+button:active { background: var(--farbe-dunkel); }
+button.zweit:active { background: var(--farbe-hell); }
+button:disabled { opacity: .5; }
+.breit { width: 100%; }
+.icon-btn { background: transparent; color: inherit; font-size: 1.3rem; padding: 6px 12px; }
+.monatsnav .icon-btn { color: var(--farbe); }
+.knoepfe { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+.status { min-height: 1.2em; font-size: .9rem; margin: 6px 0; }
+.status.fehler { color: var(--fehler); font-weight: 600; }
+.status.ok { color: #2e7d32; }
+
+.monatsnav { display: flex; align-items: center; justify-content: space-between; }
+.liste { list-style: none; padding: 0; margin: 8px 0 12px; }
+.eintrag {
+  display: grid; grid-template-columns: 32px 1fr 76px; align-items: center; gap: 8px;
+  background: #fff; border: 1px solid var(--linie); border-radius: 10px;
+  padding: 10px; margin-bottom: 6px;
+}
+.eintrag.an { border-color: var(--farbe); background: var(--farbe-hell); }
+.eintrag.abgesagt { opacity: .55; }
+.eintrag.abgesagt .titel { text-decoration: line-through; }
+.eintrag input[type=checkbox] { width: 24px; height: 24px; margin: 0; accent-color: var(--farbe); }
+.eintrag .datum { font-weight: 700; font-size: .9rem; }
+.eintrag .titel { font-size: .95rem; }
+.eintrag .ziel { font-size: .8rem; color: var(--grau); }
+.eintrag .spiel .datum::after { content: " ⚽"; }
+.km { display: flex; align-items: center; gap: 4px; }
+.km input { width: 56px; padding: 6px; text-align: right; margin: 0; }
+.km input.fehlt { border: 2px solid var(--fehler); background: var(--fehler-hell); }
+.loeschen { background: none; color: var(--farbe-dunkel); padding: 2px 4px; font-size: .8rem; }
+
+.fuss {
+  position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+  border-top: 1px solid var(--linie); padding: 10px 16px;
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+}
+.fuss > * { max-width: 640px; margin-left: auto; margin-right: auto; }
+.summe { font-size: 1.05rem; }
+dialog { border: 0; border-radius: 14px; width: min(92vw, 420px); padding: 16px; }
+dialog::backdrop { background: rgba(0,0,0,.4); }

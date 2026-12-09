@@ -1,0 +1,10 @@
+{
+  "team_id": "011MIBO2CG000000VTVG0001VTR8C1K7",
+  "team_slug": "sv-gommersheim-sv-1945-gommersheim-suedwest",
+  "trainingstage": [2, 4],
+  "heim_sportplatz": {
+    "name": "Sportplatz Gommersheim",
+    "adresse": "Gartenstr., 67377 Gommersheim",
+    "ort": "Gommersheim"
+  }
+}

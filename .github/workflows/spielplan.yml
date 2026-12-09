@@ -1,0 +1,38 @@
+name: Spielplan abrufen
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: spielplan
+  cancel-in-progress: false
+
+jobs:
+  abrufen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r scraper/requirements.txt
+      - run: python -m scraper.fetch
+      # Auch wenn eine Saison fehlschlägt (z. B. neue Saison im Juli noch leer),
+      # werden erfolgreich abgerufene Saisons trotzdem gespeichert.
+      - name: Änderungen committen
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain data/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/
+            git commit -m "chore: Spielplan aktualisiert"
+            git push
+          else
+            echo "Keine Änderungen."
+          fi
