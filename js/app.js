@@ -1,6 +1,6 @@
 // UI der Fahrtkosten-App. Alle Daten bleiben im localStorage dieses Geräts.
 import { createStore } from "./storage.js";
-import { berechneKm, geocode, setzeKorrektur, korrekturKey } from "./km.js";
+import { kmFuerZiele, geocode, setzeKorrektur, korrekturKey } from "./km.js";
 import { monatsEintraege, exportBereit, ladeSpiele } from "./eintraege.js";
 import { exportiere, dateiname } from "./excel.js";
 import { monatName, wochentag, iso } from "./dates.js";
@@ -109,19 +109,20 @@ async function zeigeMonat() {
 }
 
 async function kmBerechnen(lauf) {
-  for (const e of state.eintraege) {
-    if (lauf !== state.lauf) return;
-    if (e.abgesagt) continue;
-    if (!e.ziel) {
-      const k = store.get(korrekturKey(state.einst.query, zielQuery(e)));
-      state.km[e.key] = typeof k === "number" ? k : null;
-    } else {
-      state.km[e.key] = await berechneKm(state.einst.query, e.ziel, deps);
-    }
-    if (lauf !== state.lauf) return;
+  const aktiv = state.eintraege.filter((e) => !e.abgesagt);
+  for (const e of aktiv.filter((x) => !x.ziel)) {
+    const k = store.get(korrekturKey(state.einst.query, zielQuery(e)));
+    state.km[e.key] = typeof k === "number" ? k : null;
     aktualisiereKm(e);
-    aktualisiereSumme();
   }
+  const ziele = aktiv.filter((e) => e.ziel).map((e) => e.ziel);
+  const km = await kmFuerZiele(state.einst.query, ziele, deps);
+  if (lauf !== state.lauf) return;
+  for (const e of aktiv.filter((x) => x.ziel)) {
+    state.km[e.key] = km[e.ziel.query] ?? null;
+    aktualisiereKm(e);
+  }
+  aktualisiereSumme();
 }
 
 function render() {
@@ -321,6 +322,7 @@ function wechsleMonat(delta) {
 
 async function start() {
   state.config = await (await fetch("config.json")).json();
+  deps.googleKey = state.config.google_maps_key || "";
   [state.jahr, state.monat] = startMonat();
   $("einst-form").addEventListener("submit", speichereEinstellungen);
   $("einst-abbrechen").addEventListener("click", zeigeMonat);

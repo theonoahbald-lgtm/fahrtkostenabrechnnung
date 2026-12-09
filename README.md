@@ -41,6 +41,13 @@ mindestens 1 km. Das Feld „Betrag“ bleibt leer und wird vom Verein ausgefül
   (bisher nicht der Fall), muss sie in `config.json` angepasst werden.
 - **`config.json`:** Team-ID, Trainingstage (`2` = Dienstag, `4` = Donnerstag)
   und Adresse des Heim-Sportplatzes.
+- **Google Maps (km wie in Google Maps):** In `config.json` steht unter
+  `google_maps_key` der API-Schlüssel (Google Cloud → Routes API). Ist der Eintrag leer
+  oder antwortet Google nicht, rechnet die App mit OpenStreetMap. Der Schlüssel ist in der
+  Webseite sichtbar und muss deshalb in der Google Cloud Console auf die Website
+  `https://theonoahbald-lgtm.github.io/*` und auf die „Routes API“ beschränkt sein.
+  Google-Ergebnisse speichert die App nicht dauerhaft (Nutzungsbedingungen von Google),
+  pro Monatsansicht wird eine Abfrage gestellt.
 - **Veröffentlichung:** GitHub Pages (Settings → Pages → Branch `main`, Ordner `/`).
 
 ## Entwicklung
