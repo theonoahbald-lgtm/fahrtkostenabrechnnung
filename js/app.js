@@ -322,7 +322,6 @@ function wechsleMonat(delta) {
 
 async function start() {
   state.config = await (await fetch("config.json")).json();
-  deps.googleKey = state.config.google_maps_key || "";
   [state.jahr, state.monat] = startMonat();
   $("einst-form").addEventListener("submit", speichereEinstellungen);
   $("einst-abbrechen").addEventListener("click", zeigeMonat);

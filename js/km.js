@@ -86,69 +86,11 @@ export async function berechneKm(vonQuery, nach, deps) {
   }
 }
 
-// ---------- Google Maps (Routes API, Route Matrix) ----------
-const GOOGLE_MATRIX = "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix";
-
-function waypoint(ziel) {
-  if (Number.isFinite(ziel.lat) && Number.isFinite(ziel.lon)) {
-    return { waypoint: { location: { latLng: { latitude: ziel.lat, longitude: ziel.lon } } } };
-  }
-  return { waypoint: { address: ziel.query } };
-}
-
-// Eine Abfrage für alle Ziele. Ergebnis: Array mit Metern (oder null) je Ziel.
-// Google-Ergebnisse werden bewusst nicht gespeichert (Nutzungsbedingungen).
-async function googleMeter(vonQuery, ziele, { fetchFn = fetch, googleKey }) {
-  try {
-    const res = await fetchFn(GOOGLE_MATRIX, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "X-Goog-Api-Key": googleKey,
-        "X-Goog-FieldMask": "originIndex,destinationIndex,distanceMeters,condition",
-      },
-      body: JSON.stringify({
-        origins: [{ waypoint: { address: vonQuery } }],
-        destinations: ziele.map(waypoint),
-        travelMode: "DRIVE",
-        routingPreference: "TRAFFIC_UNAWARE",
-        languageCode: "de",
-        regionCode: "de",
-      }),
-    });
-    if (!res.ok) return null;
-    const elemente = await res.json();
-    if (!Array.isArray(elemente)) return null;
-    const meter = ziele.map(() => null);
-    for (const e of elemente) {
-      if (e.condition === "ROUTE_EXISTS" && typeof e.distanceMeters === "number") meter[e.destinationIndex] = e.distanceMeters;
-    }
-    return meter;
-  } catch {
-    return null;
-  }
-}
-
-// km für mehrere Ziele: Korrektur → Google (falls Schlüssel) → OpenStreetMap.
+// km für mehrere Ziele auf einmal: Korrektur → OpenStreetMap.
 // Rückgabe: { [ziel.query]: km | null }
 export async function kmFuerZiele(vonQuery, ziele, deps) {
-  const { cache, googleKey } = deps;
   const eindeutig = [...new Map(ziele.map((z) => [z.query, z])).values()];
   const out = {};
-  const offen = [];
-  for (const z of eindeutig) {
-    const k = cache.get(korrekturKey(vonQuery, z.query));
-    if (typeof k === "number") out[z.query] = k;
-    else offen.push(z);
-  }
-  if (googleKey && offen.length) {
-    const meter = await googleMeter(vonQuery, offen, deps);
-    if (meter) {
-      offen.forEach((z, i) => { if (meter[i] != null) out[z.query] = rundeKm(meter[i]); });
-    }
-  }
-  for (const z of offen) {
-    if (!(z.query in out)) out[z.query] = await berechneKm(vonQuery, z, deps);
-  }
+  for (const z of eindeutig) out[z.query] = await berechneKm(vonQuery, z, deps);
   return out;
 }

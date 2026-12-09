@@ -110,76 +110,23 @@ test("Dienst antwortet kurz mit Fehler (429) → zweiter Versuch klappt", async 
 
 import { kmFuerZiele } from "../../js/km.js";
 
-function googleFetch(meterProZiel, { fail = false } = {}) {
-  const calls = [];
-  const fn = async (url, opts) => {
-    calls.push({ url, opts });
-    if (url.includes("routes.googleapis.com")) {
-      if (fail) return { ok: false, status: 403, json: async () => ({}) };
-      const body = JSON.parse(opts.body);
-      return {
-        ok: true,
-        json: async () => body.destinations.map((_, i) => ({
-          originIndex: 0, destinationIndex: i, distanceMeters: meterProZiel[i], condition: "ROUTE_EXISTS",
-        })),
-      };
-    }
-    if (url.includes("nominatim")) return { ok: true, json: async () => [{ lat: "49.3", lon: "8.4" }] };
-    return { ok: true, json: async () => ({ routes: [{ distance: 15500 }] }) };
-  };
-  fn.calls = calls;
-  return fn;
-}
-
 const ZIELE = [
   { query: "Gartenstr., 67377 Gommersheim", lat: 49.29, lon: 8.268 },
   { query: "Zeiskamer Str., 76756 Bellheim", lat: 49.19, lon: 8.27 },
+  { query: "Gartenstr., 67377 Gommersheim", lat: 49.29, lon: 8.268 },
 ];
 
-test("Google: alle Ziele in einer Abfrage, km gerundet", async () => {
-  const f = googleFetch([17200, 30400]);
-  const r = await kmFuerZiele("Judengasse 7, Speyer", ZIELE, { ...deps(f), googleKey: "KEY" });
-  assert.deepEqual(r, { "Gartenstr., 67377 Gommersheim": 17, "Zeiskamer Str., 76756 Bellheim": 30 });
-  const g = f.calls.filter((c) => c.url.includes("routes.googleapis.com"));
-  assert.equal(g.length, 1);
-  assert.equal(g[0].opts.headers["X-Goog-Api-Key"], "KEY");
-  const body = JSON.parse(g[0].opts.body);
-  assert.equal(body.origins[0].waypoint.address, "Judengasse 7, Speyer");
-  assert.deepEqual(body.destinations[1].waypoint.location.latLng, { latitude: 49.19, longitude: 8.27 });
-  assert.equal(body.travelMode, "DRIVE");
-  assert.equal(f.calls.filter((c) => c.url.includes("nominatim")).length, 0);
-});
-
-test("Google-Ergebnisse werden nicht im localStorage gespeichert", async () => {
-  const cache = createStore(memBackend());
-  const f = googleFetch([17200, 30400]);
-  await kmFuerZiele("Speyer", ZIELE, { fetchFn: f, cache, wait: async () => {}, googleKey: "KEY" });
-  const set = [];
-  const spy = { get: cache.get, set: (k, v) => set.push(k) };
-  await kmFuerZiele("Speyer", ZIELE, { fetchFn: googleFetch([1, 1]), cache: spy, wait: async () => {}, googleKey: "KEY" });
-  assert.deepEqual(set, []);
-});
-
-test("Korrektur hat Vorrang vor Google", async () => {
-  const d = { ...deps(googleFetch([17200, 30400])), googleKey: "KEY" };
+test("kmFuerZiele: je Ziel einmal OpenStreetMap, Korrektur hat Vorrang", async () => {
+  const f = fakeFetch({ meter: 15500 });
+  const d = deps(f);
   setzeKorrektur("Speyer", "Zeiskamer Str., 76756 Bellheim", 29, d.cache);
   const r = await kmFuerZiele("Speyer", ZIELE, d);
-  assert.equal(r["Zeiskamer Str., 76756 Bellheim"], 29);
-  assert.equal(r["Gartenstr., 67377 Gommersheim"], 17);
+  assert.deepEqual(r, { "Gartenstr., 67377 Gommersheim": 16, "Zeiskamer Str., 76756 Bellheim": 29 });
+  assert.equal(f.calls.filter((u) => u.includes("osrm")).length, 1);
 });
 
-test("Google-Fehler oder kein Schlüssel → Rückfall OpenStreetMap", async () => {
-  const r1 = await kmFuerZiele("Speyer", ZIELE, { ...deps(googleFetch([], { fail: true })), googleKey: "KEY" });
-  assert.equal(r1["Gartenstr., 67377 Gommersheim"], 16);
-  const f = googleFetch([17200, 30400]);
-  const r2 = await kmFuerZiele("Speyer", ZIELE, { ...deps(f), googleKey: "" });
-  assert.equal(r2["Zeiskamer Str., 76756 Bellheim"], 16);
-  assert.equal(f.calls.filter((c) => c.url.includes("routes.googleapis.com")).length, 0);
-});
-
-test("Google findet für ein Ziel keine Route → nur dieses per OpenStreetMap", async () => {
-  const f = googleFetch([17200, undefined]);
-  const r = await kmFuerZiele("Speyer", ZIELE, { ...deps(f), googleKey: "KEY" });
-  assert.equal(r["Gartenstr., 67377 Gommersheim"], 17);
-  assert.equal(r["Zeiskamer Str., 76756 Bellheim"], 16);
+test("kmFuerZiele: keine Anfrage an Google", async () => {
+  const f = fakeFetch();
+  await kmFuerZiele("Speyer", ZIELE, deps(f));
+  assert.equal(f.calls.filter((u) => u.includes("googleapis")).length, 0);
 });
