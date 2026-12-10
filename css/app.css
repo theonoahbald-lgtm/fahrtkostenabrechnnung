@@ -25,6 +25,47 @@ body { margin: 0; padding-bottom: 170px; }
   position: sticky; top: 0; z-index: 5;
 }
 .logo { height: 53px; width: auto; display: block; }
+.logo-btn { background: none; border: 0; padding: 0; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+/* Logo-Animation: SVG springt, Gegner taucht auf und wird plattgemacht */
+.jubel {
+  position: fixed; inset: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255, 255, 255, .88);
+  animation: jubel-ein .2s ease-out;
+}
+.jubel[hidden] { display: none; }
+.jubel.weg { opacity: 0; transition: opacity .35s; }
+.buehne { position: relative; width: 220px; height: 420px; }
+.buehne.wackeln { animation: wackeln .3s linear; }
+.buehne img { position: absolute; left: 50%; bottom: 0; transform-origin: 50% 100%; }
+.sieger { width: 150px; margin-left: -75px; animation: sprung 1.9s cubic-bezier(.3,0,.3,1) forwards; z-index: 2; }
+.gegner { width: 140px; margin-left: -70px; opacity: 0; animation: platt 1.9s linear forwards; }
+@keyframes jubel-ein { from { opacity: 0; } }
+@keyframes sprung {
+  0%   { transform: translateY(0) scale(1, 1); }
+  8%   { transform: translateY(0) scale(1.1, .85); }
+  30%  { transform: translateY(-250px) scale(.95, 1.08); animation-timing-function: ease-in; }
+  48%  { transform: translateY(-250px) scale(1, 1) rotate(-6deg); animation-timing-function: cubic-bezier(.6,0,1,1); }
+  58%  { transform: translateY(-14px) scale(1.12, .9); }
+  66%  { transform: translateY(-40px) scale(.97, 1.04); }
+  74%  { transform: translateY(-14px) scale(1, 1); }
+  100% { transform: translateY(-14px) scale(1, 1); }
+}
+@keyframes platt {
+  0%, 26% { opacity: 0; transform: translateY(30px) scale(.5); }
+  36%  { opacity: 1; transform: translateY(0) scale(1.08); }
+  42%, 55% { opacity: 1; transform: translateY(0) scale(1); }
+  58%  { opacity: 1; transform: scale(1.5, .1); }
+  85%  { opacity: 1; transform: scale(1.5, .1); }
+  100% { opacity: 0; transform: scale(1.6, .08); }
+}
+@keyframes wackeln {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-6px, 3px); }
+  50% { transform: translate(5px, -2px); }
+  75% { transform: translate(-3px, 2px); }
+}
 .kopf-text { flex: 1; min-width: 0; }
 .kopf h1 { margin: 0; font-size: 1.3rem; color: var(--farbe); letter-spacing: .2px; }
 .kopf .klein { margin: 2px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

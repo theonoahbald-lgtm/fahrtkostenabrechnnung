@@ -343,8 +343,31 @@ async function start() {
   $("dialog-abbrechen").addEventListener("click", () => $("dialog").close());
   $("dialog-form").addEventListener("submit", speichereManuell);
   $("export").addEventListener("click", exportieren);
+  $("logo-btn").addEventListener("click", jubeln);
   if (state.einst?.query) zeigeMonat();
   else zeigeEinstellungen(false);
+}
+
+// ---------- Logo-Animation ----------
+
+let jubelTimer = [];
+function jubeln() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const j = $("jubel");
+  const buehne = j.querySelector(".buehne");
+  jubelTimer.forEach(clearTimeout);
+  j.classList.remove("weg");
+  j.hidden = true;
+  // Animationen neu starten
+  for (const img of buehne.querySelectorAll("img")) { img.style.animation = "none"; void img.offsetWidth; img.style.animation = ""; }
+  buehne.classList.remove("wackeln");
+  j.hidden = false;
+  const ende = () => { jubelTimer.forEach(clearTimeout); j.classList.add("weg"); jubelTimer = [setTimeout(() => { j.hidden = true; j.classList.remove("weg"); }, 350)]; };
+  jubelTimer = [
+    setTimeout(() => { buehne.classList.add("wackeln"); navigator.vibrate?.(40); }, 1100),
+    setTimeout(ende, 2300),
+  ];
+  j.onclick = ende;
 }
 
 start();
