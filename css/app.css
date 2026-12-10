@@ -27,44 +27,82 @@ body { margin: 0; padding-bottom: 170px; }
 .logo { height: 53px; width: auto; display: block; }
 .logo-btn { background: none; border: 0; padding: 0; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
-/* Logo-Animation: SVG springt, Gegner taucht auf und wird plattgemacht */
+/* Logo-Animation: SVG springt, Gegner zittert, Einschlag, Gegner platt */
 .jubel {
   position: fixed; inset: 0; z-index: 50;
   display: flex; align-items: center; justify-content: center;
-  background: rgba(255, 255, 255, .88);
-  animation: jubel-ein .2s ease-out;
+  animation: licht 3.2s linear forwards;
+  overflow: hidden;
 }
 .jubel[hidden] { display: none; }
-.jubel.weg { opacity: 0; transition: opacity .35s; }
-.buehne { position: relative; width: 220px; height: 420px; }
-.buehne.wackeln { animation: wackeln .3s linear; }
+.jubel.weg { opacity: 0; transition: opacity .4s; }
+.buehne { position: relative; width: 240px; height: 460px; }
+.jubel.einschlag .buehne { animation: beben .6s linear; }
 .buehne img { position: absolute; left: 50%; bottom: 0; transform-origin: 50% 100%; }
-.sieger { width: 150px; margin-left: -75px; animation: sprung 1.9s cubic-bezier(.3,0,.3,1) forwards; z-index: 2; }
-.gegner { width: 140px; margin-left: -70px; opacity: 0; animation: platt 1.9s linear forwards; }
-@keyframes jubel-ein { from { opacity: 0; } }
+.sieger { width: 150px; margin-left: -75px; z-index: 2; animation: sprung 3.2s linear forwards; }
+.gegner { width: 140px; margin-left: -70px; opacity: 0; animation: platt 3.2s linear forwards; }
+.welle {
+  position: absolute; left: 50%; bottom: -10px; width: 120px; height: 30px; margin-left: -60px;
+  border: 5px solid var(--farbe); border-radius: 50%; opacity: 0; pointer-events: none;
+}
+.jubel.einschlag .welle { animation: welle .7s ease-out forwards; }
+.splitter {
+  position: absolute; left: 50%; bottom: 6px; width: 12px; height: 12px; margin-left: -6px;
+  border-radius: 2px; opacity: 0; pointer-events: none;
+  animation: splitter .9s cubic-bezier(.2,.7,.4,1) forwards;
+}
+@keyframes licht {
+  0%   { background: rgba(255,255,255,0); }
+  5%, 30% { background: rgba(255,255,255,.9); }
+  46%  { background: rgba(15,15,15,.8); }
+  52%  { background: rgba(15,15,15,.85); }
+  53%  { background: rgba(255,255,255,1); }
+  62%, 100% { background: rgba(255,255,255,.9); }
+}
 @keyframes sprung {
-  0%   { transform: translateY(0) scale(1, 1); }
-  8%   { transform: translateY(0) scale(1.1, .85); }
-  30%  { transform: translateY(-250px) scale(.95, 1.08); animation-timing-function: ease-in; }
-  48%  { transform: translateY(-250px) scale(1, 1) rotate(-6deg); animation-timing-function: cubic-bezier(.6,0,1,1); }
-  58%  { transform: translateY(-14px) scale(1.12, .9); }
-  66%  { transform: translateY(-40px) scale(.97, 1.04); }
-  74%  { transform: translateY(-14px) scale(1, 1); }
-  100% { transform: translateY(-14px) scale(1, 1); }
+  0%   { transform: translateY(0) rotate(0) scale(1, 1); }
+  7%   { transform: translateY(0) rotate(0) scale(1.18, .78); animation-timing-function: ease-out; }
+  28%  { transform: translateY(-300px) rotate(360deg) scale(1, 1); }
+  44%  { transform: translateY(-310px) rotate(360deg) scale(1.2, 1.2); animation-timing-function: ease-in-out; }
+  48%  { transform: translateY(-340px) rotate(345deg) scale(1.25, 1.25); animation-timing-function: cubic-bezier(.7,0,1,1); }
+  53%  { transform: translateY(-8px) rotate(360deg) scale(1.35, .75); animation-timing-function: ease-out; }
+  58%  { transform: translateY(-70px) rotate(360deg) scale(.95, 1.1); animation-timing-function: ease-in; }
+  63%  { transform: translateY(-8px) rotate(360deg) scale(1.08, .94); }
+  68%  { transform: translateY(-8px) rotate(360deg) scale(1, 1); }
+  78%  { transform: translateY(-8px) rotate(360deg) scale(1.15, 1.15); }
+  88%, 100% { transform: translateY(-8px) rotate(360deg) scale(1, 1); }
 }
 @keyframes platt {
-  0%, 26% { opacity: 0; transform: translateY(30px) scale(.5); }
-  36%  { opacity: 1; transform: translateY(0) scale(1.08); }
-  42%, 55% { opacity: 1; transform: translateY(0) scale(1); }
-  58%  { opacity: 1; transform: scale(1.5, .1); }
-  85%  { opacity: 1; transform: scale(1.5, .1); }
-  100% { opacity: 0; transform: scale(1.6, .08); }
+  0%, 18% { opacity: 0; transform: translate(0, 40px) rotate(0) scale(.4, .4); }
+  25%  { opacity: 1; transform: translate(0, 0) rotate(0) scale(1.12, 1.12); }
+  29%  { opacity: 1; transform: translate(0, 0) rotate(0) scale(1, 1); }
+  34%  { transform: translate(-4px, 0) rotate(-3deg) scale(1, 1); }
+  37%  { transform: translate(4px, 0) rotate(3deg) scale(1, 1); }
+  40%  { transform: translate(-5px, 0) rotate(-4deg) scale(.98, 1.02); }
+  43%  { transform: translate(5px, 0) rotate(4deg) scale(.97, 1.03); }
+  46%  { transform: translate(-6px, 0) rotate(-5deg) scale(.96, 1.04); }
+  49%  { transform: translate(6px, 0) rotate(5deg) scale(.95, 1.05); }
+  52.5% { opacity: 1; transform: translate(0, 0) rotate(0) scale(1, 1); }
+  54%  { opacity: 1; transform: translate(0, 0) rotate(0) scale(1.8, .06); }
+  85%  { opacity: 1; transform: translate(0, 0) rotate(0) scale(1.8, .06); }
+  100% { opacity: 0; transform: translate(0, 0) rotate(0) scale(1.9, .04); }
 }
-@keyframes wackeln {
+@keyframes welle {
+  0%   { opacity: .9; transform: scale(.3); }
+  100% { opacity: 0; transform: scale(4.5, 3); }
+}
+@keyframes splitter {
+  0%   { opacity: 1; transform: translate(0, 0) rotate(0); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--dr)); }
+}
+@keyframes beben {
   0%, 100% { transform: translate(0, 0); }
-  25% { transform: translate(-6px, 3px); }
-  50% { transform: translate(5px, -2px); }
-  75% { transform: translate(-3px, 2px); }
+  10% { transform: translate(-14px, 8px); }
+  20% { transform: translate(12px, -10px); }
+  30% { transform: translate(-10px, 6px); }
+  45% { transform: translate(8px, -5px); }
+  60% { transform: translate(-5px, 3px); }
+  80% { transform: translate(3px, -2px); }
 }
 .kopf-text { flex: 1; min-width: 0; }
 .kopf h1 { margin: 0; font-size: 1.3rem; color: var(--farbe); letter-spacing: .2px; }

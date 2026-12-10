@@ -351,20 +351,41 @@ async function start() {
 // ---------- Logo-Animation ----------
 
 let jubelTimer = [];
+const FARBEN = ["#2a5db0", "#1a1a1a", "#2a5db0", "#ffffff", "#d40000"];
+
+function splittern(buehne) {
+  buehne.querySelectorAll(".splitter").forEach((x) => x.remove());
+  for (let i = 0; i < 18; i++) {
+    const w = Math.PI * (0.05 + 0.9 * Math.random());
+    const r = 90 + Math.random() * 130;
+    const sp = el("div", { class: "splitter" });
+    sp.style.setProperty("--dx", `${Math.round(Math.cos(w) * r * (i % 2 ? 1 : -1))}px`);
+    sp.style.setProperty("--dy", `${Math.round(-Math.sin(w) * r * 0.8)}px`);
+    sp.style.setProperty("--dr", `${Math.round(Math.random() * 720 - 360)}deg`);
+    sp.style.background = FARBEN[i % FARBEN.length];
+    if (i % 5 === 3) sp.style.outline = "1px solid #999";
+    buehne.append(sp);
+  }
+}
+
 function jubeln() {
   const j = $("jubel");
   const buehne = j.querySelector(".buehne");
   jubelTimer.forEach(clearTimeout);
-  j.classList.remove("weg");
   j.hidden = true;
+  j.classList.remove("weg", "einschlag");
+  buehne.querySelectorAll(".splitter").forEach((x) => x.remove());
   // Animationen neu starten
-  for (const img of buehne.querySelectorAll("img")) { img.style.animation = "none"; void img.offsetWidth; img.style.animation = ""; }
-  buehne.classList.remove("wackeln");
+  for (const x of [j, ...buehne.querySelectorAll("img")]) { x.style.animation = "none"; void x.offsetWidth; x.style.animation = ""; }
   j.hidden = false;
-  const ende = () => { jubelTimer.forEach(clearTimeout); j.classList.add("weg"); jubelTimer = [setTimeout(() => { j.hidden = true; j.classList.remove("weg"); }, 350)]; };
+  const ende = () => {
+    jubelTimer.forEach(clearTimeout);
+    j.classList.add("weg");
+    jubelTimer = [setTimeout(() => { j.hidden = true; j.classList.remove("weg", "einschlag"); }, 400)];
+  };
   jubelTimer = [
-    setTimeout(() => { buehne.classList.add("wackeln"); navigator.vibrate?.(40); }, 1100),
-    setTimeout(ende, 2300),
+    setTimeout(() => { j.classList.add("einschlag"); splittern(buehne); navigator.vibrate?.([80, 40, 120]); }, 1700),
+    setTimeout(ende, 3400),
   ];
   j.onclick = ende;
 }
