@@ -67,3 +67,15 @@ test("Umlaute: Excel behält sie, Dateiname bereinigt", async () => {
   assert.equal(dateiname("Jürgen Möller", 2026, 8), "Fahrtkosten_2026-08_Juergen_Moeller.xlsx");
   assert.equal(dateiname("  Max   Straß ", 2027, 1), "Fahrtkosten_2027-01_Max_Strass.xlsx");
 });
+
+test("teilenText: Kurztext für den Kassierer", async () => {
+  const { teilenText } = await import("../../js/excel.js");
+  assert.equal(
+    teilenText({ name: "Max Muster", jahr: 2026, monat: 8, km: 75, fahrten: 13 }),
+    "Fahrtkosten August 2026 – Max Muster: 75 km (13 Fahrten). Abrechnung im Anhang.",
+  );
+  assert.equal(
+    teilenText({ name: " ", jahr: 2026, monat: 12, km: 15, fahrten: 1 }),
+    "Fahrtkosten Dezember 2026: 15 km (1 Fahrt). Abrechnung im Anhang.",
+  );
+});

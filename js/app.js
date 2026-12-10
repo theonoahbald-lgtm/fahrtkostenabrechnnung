@@ -2,7 +2,7 @@
 import { createStore } from "./storage.js";
 import { kmFuerZiele, geocode, setzeKorrektur, korrekturKey } from "./km.js";
 import { monatsEintraege, exportBereit, ladeSpiele } from "./eintraege.js";
-import { exportiere, dateiname } from "./excel.js";
+import { exportiere, dateiname, teilenText } from "./excel.js";
 import { monatName, wochentag, iso } from "./dates.js";
 
 const $ = (id) => document.getElementById(id);
@@ -280,22 +280,32 @@ async function exportieren() {
   const blob = await exportiere(window.ExcelJS, { name: state.einst.name, jahr: state.jahr, monat: state.monat, zeilen });
   const name = dateiname(state.einst.name, state.jahr, state.monat);
   const file = new File([blob], name, { type: blob.type });
+  const g = gewaehlte();
+  const text = teilenText({
+    name: state.einst.name, jahr: state.jahr, monat: state.monat,
+    km: g.reduce((s, e) => s + state.km[e.key], 0), fahrten: g.length,
+  });
   if (navigator.canShare?.({ files: [file] })) {
     try {
-      await navigator.share({ files: [file], title: name });
+      await navigator.share({ files: [file], title: name, text });
       setStatus("export-status", "Geteilt.", "ok");
       return;
     } catch (err) {
       if (err?.name === "AbortError") return;
     }
   }
+  // Rückfall (z. B. Laptop): Datei herunterladen, Text in die Zwischenablage.
   const url = URL.createObjectURL(blob);
   const a = el("a", { href: url, download: name });
   document.body.append(a);
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
-  setStatus("export-status", `${name} wurde heruntergeladen.`, "ok");
+  let kopiert = false;
+  try { await navigator.clipboard?.writeText(text); kopiert = !!navigator.clipboard; } catch { /* egal */ }
+  setStatus("export-status", kopiert
+    ? `${name} heruntergeladen, Text kopiert – jetzt in WhatsApp/Mail einfügen und Datei anhängen.`
+    : `${name} wurde heruntergeladen.`, "ok");
 }
 
 // ---------- Hilfen & Start ----------
