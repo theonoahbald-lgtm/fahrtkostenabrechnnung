@@ -117,7 +117,7 @@ export async function exportiere(ExcelJS, daten) {
   return new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
 }
 
-// Kurzer Begleittext zum Teilen (WhatsApp/Mail) für den Kassierer.
+// Kurzer Begleittext zum Teilen (WhatsApp/Mail).
 export function teilenText({ name, jahr, monat, km, fahrten }) {
   const wer = name?.trim() ? ` – ${name.trim()}` : "";
   return `Fahrtkosten ${monatName(jahr, monat)}${wer}: ${km} km (${fahrten} ${fahrten === 1 ? "Fahrt" : "Fahrten"}). Abrechnung im Anhang.`;

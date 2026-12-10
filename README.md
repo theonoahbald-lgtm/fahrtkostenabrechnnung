@@ -20,11 +20,11 @@ im Layout der bisherigen Vorlage.
    - Stimmt ein km-Wert nicht, einfach antippen und ändern. Die Korrektur
      gilt dann für diesen Zielort auch in Zukunft.
    - Fehlt eine Fahrt (Zusatztraining, Testspiel …): **„+ Fahrt hinzufügen“**.
-   - **„An Kassierer senden“** erzeugt die Abrechnung
+   - **„Versenden“** erzeugt die Abrechnung
      (`Fahrtkosten_2026-08_Vorname_Nachname.xlsx`) und öffnet am Handy direkt
      das Teilen-Menü – Datei plus fertiger Text („Fahrtkosten August 2026 –
-     Max Muster: 75 km (13 Fahrten)“). Dann nur noch WhatsApp/Mail und den
-     Kassierer auswählen. Am Laptop wird die Datei heruntergeladen und der
+     Max Muster: 75 km (13 Fahrten)“). Dann nur noch WhatsApp, Mail o. Ä. und den
+     Empfänger auswählen. Am Laptop wird die Datei heruntergeladen und der
      Text in die Zwischenablage kopiert.
 
 Gerechnet wird immer die **einfache Strecke**, auf ganze km gerundet,
