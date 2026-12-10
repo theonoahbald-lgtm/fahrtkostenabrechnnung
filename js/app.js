@@ -352,7 +352,6 @@ async function start() {
 
 let jubelTimer = [];
 function jubeln() {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const j = $("jubel");
   const buehne = j.querySelector(".buehne");
   jubelTimer.forEach(clearTimeout);
